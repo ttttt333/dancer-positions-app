@@ -258,7 +258,7 @@ export function useEditorProjectLoader({
     const nav = (location.state ?? null) as NavSeed | null;
     if (!collabParam && nav?.editorSeed && nav.editorSeedProjectId === id) {
       const seeded = normalizeProject(nav.editorSeed);
-      setOpenedFromDeviceCache(false);
+      setOpenedFromDeviceCache(id < 0);
       setPlainProject(seeded);
       setServerId(id);
       const title = seeded.pieceTitle?.trim() || "無題の作品";

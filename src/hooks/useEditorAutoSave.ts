@@ -23,6 +23,7 @@ type Params = {
     id: number;
     share_token?: string | null;
     conflict?: unknown;
+    pendingCloud?: boolean;
   }>;
   setSaving: (saving: boolean) => void;
   /** 変化検知用。編集のたびに新しい参照になる作品オブジェクトを渡す */
@@ -84,7 +85,7 @@ export function useEditorAutoSave({
       try {
         // 自動保存は競合ダイアログを出さない（手動保存・⌘S のみ警告）
         const result = await syncProjectToCloud({ quietConflict: true });
-        if (result.conflict) {
+        if (result.conflict || result.pendingCloud) {
           persistLocalDraft();
           return;
         }

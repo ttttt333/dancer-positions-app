@@ -1,4 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import { listOfflineOutboxDeviceIds } from "./offlineProjectOutbox";
 import {
   summarizeProjectJson,
   type ProjectListSummary,
@@ -65,17 +66,20 @@ export function projectLibraryCameFromDevice(): boolean {
 export function mergeOfflineLibrary(
   previous: OfflineProjectSnapshot[],
   incoming: OfflineProjectSnapshot[],
-  fetchedAt: number
+  fetchedAt: number,
+  protectedIds: ReadonlySet<number> = new Set()
 ): OfflineProjectSnapshot[] {
+  const keepLocal = (item: OfflineProjectSnapshot) =>
+    item.cachedAt > fetchedAt || protectedIds.has(item.id);
   const prevById = new Map(previous.map((p) => [p.id, p]));
   const next: OfflineProjectSnapshot[] = incoming.map((item) => {
     const older = prevById.get(item.id);
-    if (older && older.cachedAt > fetchedAt) return older;
+    if (older && keepLocal(older)) return older;
     return item;
   });
   const seen = new Set(next.map((p) => p.id));
   for (const old of previous) {
-    if (old.cachedAt > fetchedAt && !seen.has(old.id)) next.push(old);
+    if (keepLocal(old) && !seen.has(old.id)) next.push(old);
   }
   next.sort((a, b) => (Date.parse(b.updated_at) || 0) - (Date.parse(a.updated_at) || 0));
   return next;
@@ -173,6 +177,14 @@ export async function readOfflineProjectLibrary(
   );
 }
 
+/** クラウドにまだない、このパソコンだけで作った作品。 */
+export async function listLocalOnlyProjects(
+  userId: string
+): Promise<OfflineProjectSnapshot[]> {
+  const items = await readOfflineProjectLibrary(userId);
+  return items.filter((item) => item.id < 0);
+}
+
 export async function getOfflineProject(
   userId: string,
   id: number
@@ -190,7 +202,11 @@ export function replaceOfflineProjectLibrary(
   if (!userId) return Promise.resolve();
   return enqueue(async () => {
     const previous = await readRaw(userId);
-    await writeRaw(userId, mergeOfflineLibrary(previous, incoming, fetchedAt));
+    const protectedIds = new Set(await listOfflineOutboxDeviceIds(userId));
+    await writeRaw(
+      userId,
+      mergeOfflineLibrary(previous, incoming, fetchedAt, protectedIds)
+    );
   });
 }
 

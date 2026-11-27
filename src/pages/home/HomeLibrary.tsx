@@ -288,7 +288,11 @@ export function HomeLibrary() {
       void reload();
     };
     window.addEventListener("online", onOnline);
-    return () => window.removeEventListener("online", onOnline);
+    window.addEventListener("choreocore:offline-outbox-flushed", onOnline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("choreocore:offline-outbox-flushed", onOnline);
+    };
   }, [reload]);
 
   const applyFreePlanCompliance = async () => {

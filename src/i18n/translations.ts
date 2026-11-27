@@ -97,9 +97,11 @@ const EN_BASE: MessageBundle = {
     "Collaborative editing is not available on this deployment (Supabase cloud). You can edit normally; changes save to the cloud.",
   "editor.collabOpenNormal": "Switch to normal editing",
   "editor.offlineCopy":
-    "Opened the copy saved on this device. Changes stay on this device until you are online.",
+    "Showing the copy saved on this computer. It uploads to the cloud when you are back online.",
+  "editor.offlineSavedLocal":
+    "Saved on this computer. It will upload to the cloud when you are back online.",
   "editor.offlineSaveBlocked":
-    "You are offline, so this was not saved to the cloud. The copy on this device is still here.",
+    "Saved on this computer. It will upload to the cloud when you are back online.",
   "library.pageTitle": "Choose a project",
   "library.pageSubtitle": "Pick a new or saved project before opening the editor.",
   "library.newWork": "Start new project (editor)",
@@ -594,9 +596,11 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
       "この環境（Supabase クラウド）では共同編集サーバーが未設定のため、共同編集は利用できません。通常編集でクラウド保存は可能です。",
     "editor.collabOpenNormal": "通常編集に切り替え",
     "editor.offlineCopy":
-      "この端末に保存したコピーを開いています。ネットがないあいだの変更はクラウドへ送られません。",
+      "このパソコンに保存した立ち位置を開いています。ネットがつながるとクラウドに保存します。",
+    "editor.offlineSavedLocal":
+      "このパソコンに保存しました。ネットがつながるとクラウドに保存します。",
     "editor.offlineSaveBlocked":
-      "ネットがないためクラウドには保存できませんでした。この端末のコピーはそのまま残っています。",
+      "このパソコンに保存しました。ネットがつながるとクラウドに保存します。",
     "library.pageTitle": "作品を選ぶ",
     "library.pageSubtitle":
       "編集ページに入る前に、新規作成または保存済みの作品を選べます。",
@@ -1092,9 +1096,11 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
       "이 환경(Supabase 클라우드)에서는 공동 편집 서버가 없어 공동 편집을 사용할 수 없습니다. 일반 편집으로 클라우드 저장은 가능합니다.",
     "editor.collabOpenNormal": "일반 편집으로 전환",
     "editor.offlineCopy":
-      "이 기기에 저장된 사본을 열었습니다. 오프라인 동안의 변경은 클라우드로 전송되지 않습니다.",
+      "이 컴퓨터에 저장된 자리 데이터를 열고 있습니다. 인터넷에 연결되면 클라우드에 저장합니다.",
+    "editor.offlineSavedLocal":
+      "이 컴퓨터에 저장했습니다. 인터넷에 연결되면 클라우드에 저장합니다.",
     "editor.offlineSaveBlocked":
-      "오프라인이라 클라우드에 저장하지 못했습니다. 이 기기의 사본은 그대로 남아 있습니다.",
+      "이 컴퓨터에 저장했습니다. 인터넷에 연결되면 클라우드에 저장합니다.",
     "library.pageTitle": "작품 선택",
     "library.pageSubtitle": "편집 화면에 들어가기 전에 새로 만들기 또는 저장된 작품을 고릅니다.",
     "library.newWork": "새로 시작 (에디터)",
@@ -1564,9 +1570,11 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
       "当前环境（Supabase 云端）未配置协作编辑服务器，无法使用共同编辑。可正常编辑并保存到云端。",
     "editor.collabOpenNormal": "切换到普通编辑",
     "editor.offlineCopy":
-      "打开的是保存在这台设备上的副本。离线期间的修改不会上传到云端。",
+      "正在打开保存在这台电脑上的站位。联网后会保存到云端。",
+    "editor.offlineSavedLocal":
+      "已保存在这台电脑上。联网后会保存到云端。",
     "editor.offlineSaveBlocked":
-      "当前没有网络，未能保存到云端。这台设备上的副本仍然保留。",
+      "已保存在这台电脑上。联网后会保存到云端。",
     "library.pageTitle": "选择作品",
     "library.pageSubtitle": "进入编辑页之前，可新建或打开已保存的作品。",
     "library.newWork": "新建并开始（编辑器）",

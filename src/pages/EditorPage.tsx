@@ -596,6 +596,7 @@ function EditorPageContent({
     setCloudSaveDialogOpen,
     syncProjectToCloud,
     performCloudSave,
+    savedOnDevice,
   } = useEditorCloudSave({
     me,
     projectName,
@@ -3454,7 +3455,7 @@ function EditorPageContent({
           }}
         />
       ) : null}
-      {openedFromDeviceCache ? (
+      {openedFromDeviceCache || savedOnDevice ? (
         <div
           role="status"
           style={{

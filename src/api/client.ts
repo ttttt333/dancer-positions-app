@@ -27,6 +27,7 @@ import {
 import { summarizeProjectJson } from "../lib/projectListSummary";
 import {
   getOfflineProject,
+  listLocalOnlyProjects,
   noteProjectLibrarySource,
   readOfflineProjectLibrary,
   snapshotToGetRow,
@@ -316,7 +317,13 @@ export const projectApi = {
       try {
         const list = await supabaseListProjects();
         noteProjectLibrarySource("cloud");
-        return list;
+        if (!userId) return list;
+        const localOnly = await listLocalOnlyProjects(userId);
+        const seen = new Set(list.map((item) => item.id));
+        const extras = localOnly
+          .filter((item) => !seen.has(item.id))
+          .map(snapshotToListItem);
+        return extras.length > 0 ? [...extras, ...list] : list;
       } catch (error) {
         if (userId && isOfflineFailure(error)) return listDeviceProjects(userId);
         throw error;
@@ -334,6 +341,12 @@ export const projectApi = {
     }));
   },
   get: async (id: number): Promise<ProjectGetRow> => {
+    if (id < 0) {
+      const userId = deviceUserId();
+      const cached = userId ? await getOfflineProject(userId, id) : null;
+      if (!cached) throw new Error(DEVICE_COPY_MISSING);
+      return snapshotToGetRow(cached);
+    }
     if (isSupabaseBackend() && !isDemoSessionToken()) {
       const userId = deviceUserId();
       const access = await accessForProjectRead();

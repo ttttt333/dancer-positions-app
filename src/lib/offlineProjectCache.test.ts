@@ -50,6 +50,16 @@ describe("mergeOfflineLibrary", () => {
     expect(merged.map((p) => p.id)).toEqual([1]);
   });
 
+  it("keeps a project that is still waiting to upload", () => {
+    const merged = mergeOfflineLibrary(
+      [snap(4, 10, "未送信")],
+      [snap(4, 50, "クラウドの古いコピー")],
+      50,
+      new Set([4])
+    );
+    expect(merged[0]?.name).toBe("未送信");
+  });
+
   it("keeps a copy saved on this device after the list request started", () => {
     const merged = mergeOfflineLibrary(
       [snap(1, 50, "端末で新しい")],

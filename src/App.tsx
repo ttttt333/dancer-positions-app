@@ -2,8 +2,9 @@ import { Component, Fragment, lazy, Suspense, type ReactNode, type ErrorInfo, us
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { AppToastHost } from "./components/AppToastHost";
-import { AuthProvider } from "./context/AuthContext";
+import { AuthProvider, useAuth } from "./context/AuthContext";
 import { useUserLibraryCloudSync } from "./hooks/useUserLibraryCloudSync";
+import { flushOfflineProjectOutbox } from "./lib/flushOfflineProjectOutbox";
 import { DashboardPage } from "./pages/DashboardPage";
 import { LoginPage } from "./pages/LoginPage";
 import { RegisterPage } from "./pages/RegisterPage";
@@ -263,6 +264,20 @@ function UserLibraryCloudSyncBridge() {
   return null;
 }
 
+function OfflineProjectSyncBridge() {
+  const { ready, me } = useAuth();
+  useEffect(() => {
+    if (!ready || !me) return;
+    void flushOfflineProjectOutbox();
+    const onOnline = () => {
+      void flushOfflineProjectOutbox();
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
+  }, [ready, me]);
+  return null;
+}
+
 function AppShell() {
   const location = useLocation();
   const hideFloatingLocale =
@@ -278,6 +293,7 @@ function AppShell() {
       <div className="app-shell">
         <AuthProvider>
           <UserLibraryCloudSyncBridge />
+          <OfflineProjectSyncBridge />
           <Routes>
             <Route path="/" element={<DashboardPage />} />
             <Route path="/login" element={<LoginPage />} />
