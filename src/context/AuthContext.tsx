@@ -21,6 +21,14 @@ import {
 import { notifyNewSignupIfNeeded } from "../lib/notifyNewSignup";
 import { clearAuthSessionHashIfPresent } from "../lib/supabaseAuth";
 import {
+  clearOfflineUser,
+  meFromOfflineProfile,
+  readOfflineUser,
+  readPersistedSupabaseUser,
+  rememberOfflineUser,
+  shouldRestoreOfflineUser,
+} from "../lib/offlineSession";
+import {
   getSupabase,
   isSupabaseBackend,
   setSupabaseAccessToken,
@@ -96,6 +104,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         meUserIdRef.current = null;
         return;
       }
+      if (session.user?.id) {
+        rememberOfflineUser({
+          id: session.user.id,
+          email: session.user.email ?? "",
+        });
+      }
 
       // トークン更新だけなら me を作り直さない（エディタ再読込の連鎖を防ぐ）
       if (opts?.tokenOnly) {
@@ -151,6 +165,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     []
   );
 
+  const adoptOfflineProfile = useCallback((error: unknown): boolean => {
+    const onLine = typeof navigator === "undefined" ? true : navigator.onLine;
+    if (
+      !shouldRestoreOfflineUser({
+        hasLiveSession: false,
+        onLine,
+        error,
+      })
+    ) {
+      return false;
+    }
+    const profile = readPersistedSupabaseUser() ?? readOfflineUser();
+    if (!profile) return false;
+    rememberOfflineUser(profile);
+    const next = meFromOfflineProfile(profile);
+    setMe(next);
+    meUserIdRef.current = next.user.id;
+    setSupabaseAccessToken(null);
+    return true;
+  }, []);
+
   const refresh = useCallback(async (): Promise<boolean> => {
     if (isSupabaseBackend()) {
       if (isDemoSessionToken()) {
@@ -160,13 +195,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       const gen = ++refreshGeneration.current;
       try {
-        const { data } = await getSupabase().auth.getSession();
+        const { data, error } = await getSupabase().auth.getSession();
         if (refreshGeneration.current !== gen) return false;
         const session = data.session;
-        applySupabaseSession(session, { enrichBilling: true });
-        return !!session;
-      } catch {
+        if (session) {
+          applySupabaseSession(session, { enrichBilling: true });
+          return true;
+        }
+        if (adoptOfflineProfile(error)) return true;
+        applySupabaseSession(null);
+        return false;
+      } catch (error) {
         if (refreshGeneration.current !== gen) return false;
+        if (adoptOfflineProfile(error)) return true;
         setMe(null);
         meUserIdRef.current = null;
         setSupabaseAccessToken(null);
@@ -212,21 +253,41 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setReady(true);
       }
     }
-  }, [applySupabaseSession]);
+  }, [adoptOfflineProfile, applySupabaseSession]);
 
   useEffect(() => {
+    const onOnline = () => {
+      void refresh();
+    };
+    window.addEventListener("online", onOnline);
     if (isSupabaseBackend()) {
       const s = getSupabase();
+      const persisted = readPersistedSupabaseUser();
+      if (typeof navigator !== "undefined" && navigator.onLine === false && persisted) {
+        rememberOfflineUser(persisted);
+        const next = meFromOfflineProfile(persisted);
+        setMe(next);
+        meUserIdRef.current = next.user.id;
+        setReady(true);
+      }
       s.auth
         .getSession()
-        .then(({ data: { session } }) => {
-          applySupabaseSession(session, { enrichBilling: true });
+        .then(({ data: { session }, error }) => {
+          if (session) {
+            applySupabaseSession(session, {
+              enrichBilling: typeof navigator === "undefined" || navigator.onLine,
+            });
+          } else if (!adoptOfflineProfile(error)) {
+            applySupabaseSession(null);
+          }
           setReady(true);
         })
-        .catch(() => {
-          setMe(null);
-          meUserIdRef.current = null;
-          setSupabaseAccessToken(null);
+        .catch((error) => {
+          if (!adoptOfflineProfile(error)) {
+            setMe(null);
+            meUserIdRef.current = null;
+            setSupabaseAccessToken(null);
+          }
           setReady(true);
         });
       const { data: sub } = s.auth.onAuthStateChange((event, session) => {
@@ -235,7 +296,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           return;
         }
         if (event === "SIGNED_OUT") {
+          if (
+            typeof navigator !== "undefined" &&
+            navigator.onLine === false &&
+            adoptOfflineProfile(new Error("offline-session-timeout"))
+          ) {
+            return;
+          }
+          clearOfflineUser();
           applySupabaseSession(null);
+          return;
+        }
+        if (!session) {
+          adoptOfflineProfile(null);
           return;
         }
         // INITIAL_SESSION / SIGNED_IN / USER_UPDATED / PASSWORD_RECOVERY など
@@ -245,17 +318,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       });
       return () => {
         sub.subscription.unsubscribe();
+        window.removeEventListener("online", onOnline);
       };
     }
     void refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps -- 初回のみ: Supabase は別途 subscribe
+    return () => {
+      window.removeEventListener("online", onOnline);
+    };
+    // 初回のみ購読する。refresh は下で定義済みの安定コールバック。
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const logout = useCallback(() => {
     refreshGeneration.current += 1;
     billingEnrichGen.current += 1;
+    clearOfflineUser();
     if (isSupabaseBackend()) {
-      void getSupabase().auth.signOut();
+      void getSupabase().auth.signOut({ scope: "local" });
       setSupabaseAccessToken(null);
     }
     setToken(null);

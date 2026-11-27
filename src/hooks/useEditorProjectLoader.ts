@@ -78,6 +78,7 @@ export function useEditorProjectLoader({
     () => sharePrimed?.serverShareToken ?? null
   );
   const [loadError, setLoadError] = useState<string | null>(null);
+  const [openedFromDeviceCache, setOpenedFromDeviceCache] = useState(false);
   const [saving, setSaving] = useState(false);
   const [knownServerUpdatedAt, setKnownServerUpdatedAt] = useState<string | null>(
     null
@@ -100,6 +101,7 @@ export function useEditorProjectLoader({
   useEffect(() => {
     if (choreoPublicView && shareTokenParam) {
       let cancelled = false;
+      setOpenedFromDeviceCache(false);
       setLoadError(null);
       setServerShareToken(shareTokenParam);
       if (!isSupabaseBackend()) {
@@ -130,6 +132,7 @@ export function useEditorProjectLoader({
 
     if (projectId === "new" || !projectId) {
       loadedKeyRef.current = null;
+      setOpenedFromDeviceCache(false);
       const search = new URLSearchParams(location.search);
       const flowId = search.get("flow")?.trim();
       if (flowId) {
@@ -205,6 +208,7 @@ export function useEditorProjectLoader({
     const id = Number(projectId);
     if (!Number.isFinite(id)) {
       loadedKeyRef.current = null;
+      setOpenedFromDeviceCache(false);
       setPlainProject(null);
       setLoadError("無効な ID");
       return;
@@ -254,6 +258,7 @@ export function useEditorProjectLoader({
     const nav = (location.state ?? null) as NavSeed | null;
     if (!collabParam && nav?.editorSeed && nav.editorSeedProjectId === id) {
       const seeded = normalizeProject(nav.editorSeed);
+      setOpenedFromDeviceCache(false);
       setPlainProject(seeded);
       setServerId(id);
       const title = seeded.pieceTitle?.trim() || "無題の作品";
@@ -281,6 +286,7 @@ export function useEditorProjectLoader({
       try {
         const row = await projectApi.get(id);
         if (cancelled) return;
+        setOpenedFromDeviceCache(row.fromDeviceCache === true);
         setServerId(row.id);
         setServerShareToken(row.share_token ?? null);
         setKnownServerUpdatedAt(row.updated_at);
@@ -323,7 +329,12 @@ export function useEditorProjectLoader({
         }
 
         // 無料復帰後: 超過があるときはライブラリで削減してから開く
-        if (!choreoPublicView && me && !getEntitlements(me).isPro) {
+        if (
+          !choreoPublicView &&
+          me &&
+          !row.fromDeviceCache &&
+          !getEntitlements(me).isPro
+        ) {
           try {
             const list = await projectApi.list();
             const report = analyzeFreePlanExcessFromList(
@@ -365,6 +376,7 @@ export function useEditorProjectLoader({
         if (!keepingLive) onHistoryReset();
       } catch (e) {
         if (!cancelled) {
+          setOpenedFromDeviceCache(false);
           setLoadError(e instanceof Error ? e.message : "読み込み失敗");
         }
       }
@@ -423,6 +435,7 @@ export function useEditorProjectLoader({
     resolveLoadConflictTakeServer,
     loadError,
     setLoadError,
+    openedFromDeviceCache,
     saving,
     setSaving,
     skipNextProjectFetchRef,

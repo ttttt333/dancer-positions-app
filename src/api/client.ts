@@ -25,6 +25,18 @@ import {
   withClientReferenceId,
 } from "../lib/stripeProPaymentLink";
 import { summarizeProjectJson } from "../lib/projectListSummary";
+import {
+  getOfflineProject,
+  noteProjectLibrarySource,
+  readOfflineProjectLibrary,
+  snapshotToGetRow,
+  snapshotToListItem,
+} from "../lib/offlineProjectCache";
+import {
+  isOfflineFailure,
+  readOfflineUser,
+  readPersistedSupabaseUser,
+} from "../lib/offlineSession";
 
 /** 本番ログイン前の暫定利用。`refresh` は API を呼ばずダミーユーザーを復元する */
 export const DEMO_SESSION_TOKEN = "__choreogrid_demo_session__";
@@ -241,14 +253,74 @@ export type ProjectGetRow = {
   json: unknown;
   updated_at: string;
   share_token?: string | null;
+  /** ネットがなく、この端末に残したコピーを開いた */
+  fromDeviceCache?: boolean;
 };
+
+function deviceUserId(): string | null {
+  return readOfflineUser()?.id ?? readPersistedSupabaseUser()?.id ?? null;
+}
+
+function browserIsOffline(): boolean {
+  return typeof navigator !== "undefined" && navigator.onLine === false;
+}
+
+const DEVICE_COPY_MISSING =
+  "この端末に保存されたコピーがありません。ネットに接続して一度開くと、次からオフラインでも見られます。";
+
+/** セッション更新がネット待ちで止まっても、保存コピーの表示をブロックしない。 */
+async function accessForProjectRead(): Promise<"ok" | "missing" | "offline"> {
+  if (browserIsOffline()) return "offline";
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const token = await Promise.race([
+      ensureSupabaseAccessToken(),
+      new Promise<null>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("offline-session-timeout")), 8000);
+      }),
+    ]);
+    return token ? "ok" : "missing";
+  } catch (error) {
+    return isOfflineFailure(error) ? "offline" : "missing";
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function listDeviceProjects(userId: string): Promise<ProjectListItem[]> {
+  const cached = await readOfflineProjectLibrary(userId);
+  noteProjectLibrarySource("device");
+  return cached.map(snapshotToListItem);
+}
 
 export const projectApi = {
   list: async (): Promise<ProjectListItem[]> => {
-    if (isDemoSessionToken()) return [];
+    if (isDemoSessionToken()) {
+      noteProjectLibrarySource("cloud");
+      return [];
+    }
     if (isSupabaseBackend()) {
-      if (!(await ensureSupabaseAccessToken())) return [];
-      return supabaseListProjects();
+      const userId = deviceUserId();
+      const access = await accessForProjectRead();
+      if (access === "offline") {
+        if (!userId) {
+          noteProjectLibrarySource("device");
+          return [];
+        }
+        return listDeviceProjects(userId);
+      }
+      if (access === "missing") {
+        noteProjectLibrarySource("cloud");
+        return [];
+      }
+      try {
+        const list = await supabaseListProjects();
+        noteProjectLibrarySource("cloud");
+        return list;
+      } catch (error) {
+        if (userId && isOfflineFailure(error)) return listDeviceProjects(userId);
+        throw error;
+      }
     }
     const rows = await api<
       Array<{ id: number; name: string; updated_at: string; json: unknown }>
@@ -263,10 +335,25 @@ export const projectApi = {
   },
   get: async (id: number): Promise<ProjectGetRow> => {
     if (isSupabaseBackend() && !isDemoSessionToken()) {
-      if (!(await ensureSupabaseAccessToken())) {
-        throw new Error("ログインが必要です");
+      const userId = deviceUserId();
+      const access = await accessForProjectRead();
+      if (access === "offline") {
+        if (!userId) throw new Error(DEVICE_COPY_MISSING);
+        const cached = await getOfflineProject(userId, id);
+        if (!cached) throw new Error(DEVICE_COPY_MISSING);
+        return snapshotToGetRow(cached);
       }
-      return supabaseGetProject(id);
+      if (access === "missing") throw new Error("ログインが必要です");
+      try {
+        return await supabaseGetProject(id);
+      } catch (error) {
+        if (userId && isOfflineFailure(error)) {
+          const cached = await getOfflineProject(userId, id);
+          if (cached) return snapshotToGetRow(cached);
+          throw new Error(DEVICE_COPY_MISSING);
+        }
+        throw error;
+      }
     }
     const row = await api<{ id: number; name: string; json: unknown; updated_at: string }>(
       `/api/projects/${id}`

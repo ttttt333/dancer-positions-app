@@ -103,6 +103,9 @@ export function useEditorCloudSave({
       if (serverId != null) {
         if (!opts?.force) {
           const latest = await projectApi.get(serverId);
+          if (latest.fromDeviceCache) {
+            throw new Error(t("editor.offlineSaveBlocked"));
+          }
           const known = knownServerUpdatedAtRef.current;
 
           // 基準未学習: サーバー時刻を覚え、内容が違うときは

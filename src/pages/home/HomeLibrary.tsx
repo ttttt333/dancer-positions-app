@@ -29,6 +29,7 @@ import {
 import { normalizeProject } from "../../lib/normalizeProject";
 import { FREE_CLOUD_PROJECT_LIMIT, hasStripeCustomerId, isProMe } from "../../lib/supabaseBilling";
 import { getEntitlements } from "../../lib/entitlements";
+import { projectLibraryCameFromDevice } from "../../lib/offlineProjectCache";
 import { tryMigrateFromLocalStorage } from "../../lib/projectDefaults";
 import {
   FLOW_LIBRARY_CHANGE_EVENT,
@@ -139,6 +140,7 @@ export function HomeLibrary() {
   const [projects, setProjects] = useState<ProjectListItem[]>([]);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [offlineNotice, setOfflineNotice] = useState("");
   const [actionEntry, setActionEntry] = useState<LibraryEntry | null>(null);
   const [renameEntry, setRenameEntry] = useState<LibraryEntry | null>(null);
   const [busy, setBusy] = useState(false);
@@ -221,6 +223,16 @@ export function HomeLibrary() {
       const list = await projectApi.list();
       setProjects(list);
       setError("");
+      if (projectLibraryCameFromDevice()) {
+        setOfflineNotice(
+          list.length > 0
+            ? t("dashboard.offlineLibrary")
+            : t("dashboard.offlineLibraryEmpty")
+        );
+        setComplianceReport(null);
+        return;
+      }
+      setOfflineNotice("");
       if (!isProMe(me) && !isDemoSessionToken()) {
         // 一覧要約に加え、残す候補作品は本文を読んで人数超過を正確に判定する
         const owned = list.filter((p) => !p.is_shared);
@@ -269,6 +281,14 @@ export function HomeLibrary() {
 
   useEffect(() => {
     void reload();
+  }, [reload]);
+
+  useEffect(() => {
+    const onOnline = () => {
+      void reload();
+    };
+    window.addEventListener("online", onOnline);
+    return () => window.removeEventListener("online", onOnline);
   }, [reload]);
 
   const applyFreePlanCompliance = async () => {
@@ -669,6 +689,24 @@ export function HomeLibrary() {
       </header>
 
       <main className="home-library-main">
+        {offlineNotice ? (
+          <p
+            role="status"
+            style={{
+              margin: "0 0 16px",
+              padding: "12px 14px",
+              borderRadius: 12,
+              border: "1px solid rgba(147, 197, 253, 0.45)",
+              background: "rgba(30, 58, 138, 0.28)",
+              color: "#dbeafe",
+              fontSize: 13,
+              lineHeight: 1.5,
+            }}
+          >
+            {offlineNotice}
+          </p>
+        ) : null}
+
         {isDemoSessionToken() ? (
           <p
             style={{

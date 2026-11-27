@@ -41,6 +41,10 @@ const EN_BASE: MessageBundle = {
   "dashboard.emptyProjects": "No projects yet",
   "dashboard.deleteConfirm": "Delete this project?",
   "dashboard.listError": "Failed to load list",
+  "dashboard.offlineLibrary":
+    "Showing standing-position data saved on this device. It refreshes from the cloud when you are back online. Sound may not play.",
+  "dashboard.offlineLibraryEmpty":
+    "No cloud projects are saved on this device yet. Open them once while online, and you can review them here without a connection.",
   "dashboard.devPurchaseOk": "Lifetime flag enabled (dev)",
   "dashboard.checkoutFail": "Could not start checkout",
   "dashboard.portalFail": "Could not open billing portal",
@@ -92,6 +96,10 @@ const EN_BASE: MessageBundle = {
   "editor.collabUnavailable":
     "Collaborative editing is not available on this deployment (Supabase cloud). You can edit normally; changes save to the cloud.",
   "editor.collabOpenNormal": "Switch to normal editing",
+  "editor.offlineCopy":
+    "Opened the copy saved on this device. Changes stay on this device until you are online.",
+  "editor.offlineSaveBlocked":
+    "You are offline, so this was not saved to the cloud. The copy on this device is still here.",
   "library.pageTitle": "Choose a project",
   "library.pageSubtitle": "Pick a new or saved project before opening the editor.",
   "library.newWork": "Start new project (editor)",
@@ -530,6 +538,10 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
     "dashboard.emptyProjects": "まだありません",
     "dashboard.deleteConfirm": "この作品を削除しますか？",
     "dashboard.listError": "一覧取得失敗",
+    "dashboard.offlineLibrary":
+      "この端末に保存してある立ち位置データを表示しています。ネットにつながるとクラウドの最新を取り直します。音源は再生できないことがあります。",
+    "dashboard.offlineLibraryEmpty":
+      "この端末には、まだクラウドの作品が保存されていません。ネットがあるときに一度開いておくと、次からオフラインでも確認できます。",
     "dashboard.devPurchaseOk": "買い切りフラグを有効にしました（開発）",
     "dashboard.checkoutFail": "Checkout を開始できませんでした",
     "dashboard.portalFail": "お支払い管理画面を開けませんでした",
@@ -581,6 +593,10 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
     "editor.collabUnavailable":
       "この環境（Supabase クラウド）では共同編集サーバーが未設定のため、共同編集は利用できません。通常編集でクラウド保存は可能です。",
     "editor.collabOpenNormal": "通常編集に切り替え",
+    "editor.offlineCopy":
+      "この端末に保存したコピーを開いています。ネットがないあいだの変更はクラウドへ送られません。",
+    "editor.offlineSaveBlocked":
+      "ネットがないためクラウドには保存できませんでした。この端末のコピーはそのまま残っています。",
     "library.pageTitle": "作品を選ぶ",
     "library.pageSubtitle":
       "編集ページに入る前に、新規作成または保存済みの作品を選べます。",
@@ -1023,6 +1039,10 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
     "dashboard.emptyProjects": "아직 없습니다",
     "dashboard.deleteConfirm": "이 작품을 삭제할까요?",
     "dashboard.listError": "목록을 가져오지 못했습니다",
+    "dashboard.offlineLibrary":
+      "이 기기에 저장된 자리 데이터를 보고 있습니다. 인터넷에 연결되면 클라우드의 최신을 다시 가져옵니다. 음원은 재생되지 않을 수 있습니다.",
+    "dashboard.offlineLibraryEmpty":
+      "이 기기에는 아직 클라우드 작품이 없습니다. 온라인이었을 때 한 번 열면, 다음부터는 오프라인에서도 볼 수 있습니다.",
     "dashboard.devPurchaseOk": "평생 플래그를 켰습니다(개발)",
     "dashboard.checkoutFail": "Checkout을 시작할 수 없습니다",
     "dashboard.deleteFail": "삭제 실패",
@@ -1071,6 +1091,10 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
     "editor.collabUnavailable":
       "이 환경(Supabase 클라우드)에서는 공동 편집 서버가 없어 공동 편집을 사용할 수 없습니다. 일반 편집으로 클라우드 저장은 가능합니다.",
     "editor.collabOpenNormal": "일반 편집으로 전환",
+    "editor.offlineCopy":
+      "이 기기에 저장된 사본을 열었습니다. 오프라인 동안의 변경은 클라우드로 전송되지 않습니다.",
+    "editor.offlineSaveBlocked":
+      "오프라인이라 클라우드에 저장하지 못했습니다. 이 기기의 사본은 그대로 남아 있습니다.",
     "library.pageTitle": "작품 선택",
     "library.pageSubtitle": "편집 화면에 들어가기 전에 새로 만들기 또는 저장된 작품을 고릅니다.",
     "library.newWork": "새로 시작 (에디터)",
@@ -1489,6 +1513,10 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
     "dashboard.emptyProjects": "暂无作品",
     "dashboard.deleteConfirm": "要删除此作品吗？",
     "dashboard.listError": "获取列表失败",
+    "dashboard.offlineLibrary":
+      "正在显示保存在这台设备上的站位数据。联网后会重新获取云端的最新内容。音频可能无法播放。",
+    "dashboard.offlineLibraryEmpty":
+      "这台设备上还没有云端作品。在有网络时打开一次后，之后即使离线也能查看。",
     "dashboard.devPurchaseOk": "已启用终身标记（开发）",
     "dashboard.checkoutFail": "无法开始结账",
     "dashboard.deleteFail": "删除失败",
@@ -1535,6 +1563,10 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
     "editor.collabUnavailable":
       "当前环境（Supabase 云端）未配置协作编辑服务器，无法使用共同编辑。可正常编辑并保存到云端。",
     "editor.collabOpenNormal": "切换到普通编辑",
+    "editor.offlineCopy":
+      "打开的是保存在这台设备上的副本。离线期间的修改不会上传到云端。",
+    "editor.offlineSaveBlocked":
+      "当前没有网络，未能保存到云端。这台设备上的副本仍然保留。",
     "library.pageTitle": "选择作品",
     "library.pageSubtitle": "进入编辑页之前，可新建或打开已保存的作品。",
     "library.newWork": "新建并开始（编辑器）",

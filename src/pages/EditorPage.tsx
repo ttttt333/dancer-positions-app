@@ -291,6 +291,7 @@ function EditorPageContent({
     resolveLoadConflictKeepLocal,
     resolveLoadConflictTakeServer,
     loadError,
+    openedFromDeviceCache,
     saving,
     setSaving,
     skipNextProjectFetchRef,
@@ -3452,6 +3453,21 @@ function EditorPageContent({
             void preloadFFmpegWasm();
           }}
         />
+      ) : null}
+      {openedFromDeviceCache ? (
+        <div
+          role="status"
+          style={{
+            padding: "10px 16px",
+            background: "rgba(30, 58, 138, 0.35)",
+            borderBottom: "1px solid rgba(147, 197, 253, 0.45)",
+            color: "#dbeafe",
+            fontSize: "13px",
+            lineHeight: 1.5,
+          }}
+        >
+          {t("editor.offlineCopy")}
+        </div>
       ) : null}
       {collabUnavailableNotice ? (
         <div

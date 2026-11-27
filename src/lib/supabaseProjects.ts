@@ -1,6 +1,12 @@
 import { getSupabase } from "./supabaseClient";
 import { summarizeProjectJson, type ProjectListSummary } from "./projectListSummary";
 import { assertCanCreateSupabaseProject, isFreeLimitError } from "./supabaseBilling";
+import {
+  removeOfflineProject,
+  replaceOfflineProjectLibrary,
+  upsertOfflineProject,
+  type OfflineProjectSnapshot,
+} from "./offlineProjectCache";
 
 export type ProjectRow = {
   id: number;
@@ -47,7 +53,35 @@ async function currentUserId(): Promise<string | null> {
   return data.session?.user?.id ?? null;
 }
 
+function snapshotFromRow(
+  r: {
+    id: unknown;
+    name: unknown;
+    updated_at: unknown;
+    share_token: unknown;
+    user_id?: unknown;
+    json: unknown;
+  },
+  uid: string,
+  cachedAt: number,
+  isSharedKnown: boolean
+): OfflineProjectSnapshot {
+  return {
+    id: Number(r.id),
+    name: String(r.name),
+    json: r.json,
+    updated_at: String(r.updated_at),
+    share_token: r.share_token != null ? String(r.share_token) : null,
+    is_shared:
+      isSharedKnown &&
+      r.user_id != null &&
+      String(r.user_id) !== uid,
+    cachedAt,
+  };
+}
+
 export async function supabaseListProjects(): Promise<ProjectListItem[]> {
+  const fetchedAt = Date.now();
   const sb = getSupabase();
   const [{ data, error }, uid] = await Promise.all([
     sb
@@ -57,6 +91,13 @@ export async function supabaseListProjects(): Promise<ProjectListItem[]> {
     currentUserId(),
   ]);
   if (error) throw new Error(errMsg(error, "作品一覧の取得に失敗しました"));
+  if (uid) {
+    void replaceOfflineProjectLibrary(
+      uid,
+      (data ?? []).map((r) => snapshotFromRow(r, uid, fetchedAt, true)),
+      fetchedAt
+    );
+  }
   return (data ?? []).map((r) => mapListRow(r, uid));
 }
 
@@ -144,6 +185,14 @@ export async function supabaseGetProject(id: number): Promise<ProjectRow> {
     .maybeSingle();
   if (error) throw new Error(errMsg(error, "作品の読み込みに失敗しました"));
   if (!data) throw new Error("作品が見つかりません（未ログイン・権限・ID のいずれかの可能性があります）");
+  const uid = await currentUserId();
+  if (uid) {
+    void upsertOfflineProject(
+      uid,
+      snapshotFromRow(data, uid, Date.now(), false),
+      { keepPreviousSharedFlag: true }
+    );
+  }
   return {
     id: Number(data.id),
     name: String(data.name),
@@ -211,6 +260,15 @@ export async function supabaseCreateProject(
     .single();
   if (error) throw new Error(errMsg(error, "新規保存に失敗しました"));
   if (!data) throw new Error("新規保存の応答が空です");
+  void upsertOfflineProject(userData.user.id, {
+    id: Number(data.id),
+    name: String(data.name),
+    json,
+    updated_at: String(data.updated_at),
+    share_token: data.share_token != null ? String(data.share_token) : null,
+    is_shared: false,
+    cachedAt: Date.now(),
+  });
   return {
     id: Number(data.id),
     name: String(data.name),
@@ -251,6 +309,22 @@ export async function supabaseUpdateProject(
     .single();
   if (error) throw new Error(errMsg(error, "上書き保存に失敗しました"));
   if (!data) throw new Error("上書きの応答が空です");
+  const uid = await currentUserId();
+  if (uid) {
+    void upsertOfflineProject(
+      uid,
+      {
+        id: Number(data.id),
+        name: String(data.name),
+        json,
+        updated_at: String(data.updated_at),
+        share_token: data.share_token != null ? String(data.share_token) : null,
+        is_shared: false,
+        cachedAt: Date.now(),
+      },
+      { keepPreviousSharedFlag: true }
+    );
+  }
   return {
     id: Number(data.id),
     name: String(data.name),
@@ -276,8 +350,10 @@ export async function supabaseDeleteProject(id: number): Promise<void> {
       .eq("project_id", id)
       .eq("user_id", uid);
     if (error) throw new Error(errMsg(error, "共同編集から外れられませんでした"));
+    if (uid) void removeOfflineProject(uid, id);
     return;
   }
   const { error } = await sb.from("choreocore_projects").delete().eq("id", id);
   if (error) throw new Error(errMsg(error, "削除に失敗しました"));
+  if (uid) void removeOfflineProject(uid, id);
 }
