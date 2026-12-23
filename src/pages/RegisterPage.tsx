@@ -8,6 +8,7 @@ import { useI18n } from "../i18n/I18nContext";
 import { resolvePostLoginTarget } from "../lib/postLoginRedirect";
 import { AuthAlternativeMethods, AuthMethodDivider } from "../components/auth/AuthAlternativeMethods";
 import { AuthScreenLayout } from "../components/AuthScreenLayout";
+import { LegalAgreeLine } from "../components/LegalAgreeLine";
 import { btnAccent, inputField } from "../components/stageButtonStyles";
 import { shell } from "../theme/choreoShell";
 
@@ -142,9 +143,10 @@ export function RegisterPage() {
             {error}
           </p>
         ) : null}
-        <button type="submit" style={{ ...btnAccent, width: "100%", padding: "12px 18px" }}>
+        <button type="submit" style={{ ...btnAccent, width: "100%", padding: "12px 18px", minHeight: 48 }}>
           {t("auth.registerSubmit")}
         </button>
+        <LegalAgreeLine />
         <p style={{ marginTop: "22px", fontSize: "13px", textAlign: "center" }}>
           <Link to="/login" style={{ color: shell.textMuted, fontWeight: 500, textDecoration: "none" }}>
             {t("auth.loginInsteadLink")}

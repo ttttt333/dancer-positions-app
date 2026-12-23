@@ -156,9 +156,11 @@ export default defineConfig({
         skipWaiting: true,
         clientsClaim: true,
         cleanupOutdatedCaches: true,
-        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2,wasm}"],
+        globPatterns: ["**/*.{js,css,html,ico,png,svg,woff2}"],
+        /** FFmpeg コア（約32MB）はプリキャッシュしない。書き出し時に取得し runtimeCaching で保持 */
+        globIgnores: ["**/ffmpeg-core/**"],
         /** 大きめのチャンク（FFmpeg.wasm コア 等）もプリキャッシュ対象に含める */
-        maximumFileSizeToCacheInBytes: 40 * 1024 * 1024,
+        maximumFileSizeToCacheInBytes: 10 * 1024 * 1024,
         /** SPA ルート直アクセス時も index.html を返す */
         navigateFallback: "/index.html",
         /** 静的アセット欠落時に HTML を返すと MIME エラーで真っ黒になる */

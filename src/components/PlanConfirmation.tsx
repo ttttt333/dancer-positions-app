@@ -9,6 +9,7 @@ import {
 } from "../lib/commercialDisclosure";
 import { useI18n } from "../i18n/I18nContext";
 import { btnAccent, btnSecondary } from "./stageButtonStyles";
+import { LegalAgreeLine } from "./LegalAgreeLine";
 
 type Props = {
   plan: ProCheckoutPlan;
@@ -237,7 +238,13 @@ export function PlanConfirmation({
           <dd style={{ margin: "6px 0 0", fontSize: 13 }}>
             <Link
               to={TOKUSHOHO_PATH}
-              style={{ color: "#93c5fd", textDecoration: "underline" }}
+              style={{
+                color: "#93c5fd",
+                textDecoration: "underline",
+                display: "inline-flex",
+                alignItems: "center",
+                minHeight: 44,
+              }}
             >
               {t("legal.tokushoho.link")}
             </Link>
@@ -245,6 +252,7 @@ export function PlanConfirmation({
         </div>
       </dl>
 
+      <LegalAgreeLine style={{ textAlign: "left", margin: "0 0 8px" }} />
       <label
         style={{
           display: "flex",

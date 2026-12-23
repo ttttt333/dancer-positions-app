@@ -11,6 +11,11 @@ import {
   PRO_TRIAL_DAYS,
 } from "../../lib/commercialDisclosure";
 import { isReleaseCampaignActive } from "../../lib/releaseCampaign";
+import {
+  FREE_MAX_CUES,
+  FREE_MAX_DANCERS,
+  FREE_VIDEO_EXPORT_LIMIT,
+} from "../../lib/entitlements";
 import { LandingHeroVisual } from "./landing/LandingHeroVisual";
 import { LANDING_FEATURE_ART } from "./landing/LandingFeatureArt";
 
@@ -119,13 +124,14 @@ export function GuestLanding() {
             <p className="lv2-hero-sub">{t("landing.v2.heroSub")}</p>
             <p className="lv2-pill-row">{t("landing.v2.audience")}</p>
             <div className="lv2-cta-row">
-              <Link to="/register" className="home-btn home-btn--primary lv2-btn-lg">
+              <Link to="/editor/new" className="home-btn home-btn--primary lv2-btn-lg">
+                {t("landing.v2.ctaGuest")}
+              </Link>
+              <Link to="/register" className="home-btn home-btn--secondary lv2-btn-lg">
                 {campaign ? t("landing.campaign.cta") : t("landing.v2.ctaStart")}
               </Link>
-              <a href="#how-it-works" className="home-btn home-btn--secondary lv2-btn-lg">
-                {t("landing.v2.ctaHow")}
-              </a>
             </div>
+            <p className="lv2-cta-note">{t("landing.v2.ctaGuestNote")}</p>
             <p className="lv2-cta-note">
               {campaign ? t("landing.campaign.note") : t("landing.v2.ctaNote")}
             </p>
@@ -340,14 +346,32 @@ export function GuestLanding() {
             <br />
             {t("landing.v2.price.title2")}
           </h2>
-          <div className="lv2-pricing">
+          <div className="lv2-pricing lv2-pricing--tiers">
+            <article className="lv2-price-card">
+              <h3>{t("landing.v2.price.guest")}</h3>
+              <p className="lv2-price-card__price">¥0</p>
+              <ul>
+                <li>{t("landing.v2.price.guest1")}</li>
+                <li>{t("landing.v2.price.guest2")}</li>
+                <li>{t("landing.v2.price.guest3")}</li>
+                <li>{t("landing.v2.price.guest4")}</li>
+              </ul>
+              <Link to="/editor/new" className="home-btn home-btn--primary">
+                {t("landing.v2.ctaGuest")}
+              </Link>
+            </article>
             <article className="lv2-price-card">
               <h3>{t("landing.v2.price.free")}</h3>
               <p className="lv2-price-card__price">¥0</p>
               <ul>
-                <li>{t("landing.v2.price.free1")}</li>
-                <li>{t("landing.v2.price.free2")}</li>
-                <li>{t("landing.v2.price.free3")}</li>
+                <li>{t("landing.v2.price.free1", { projects: 3 })}</li>
+                <li>
+                  {t("landing.v2.price.free2", {
+                    dancers: FREE_MAX_DANCERS,
+                    cues: FREE_MAX_CUES,
+                  })}
+                </li>
+                <li>{t("landing.v2.price.free3", { exports: FREE_VIDEO_EXPORT_LIMIT })}</li>
                 <li>{t("landing.v2.price.free4")}</li>
                 <li>{t("landing.v2.price.free5")}</li>
               </ul>
@@ -395,8 +419,8 @@ export function GuestLanding() {
           </h2>
           <p className="lv2-lead">{t("landing.v2.final.sub")}</p>
           <div className="lv2-cta-row lv2-cta-row--center">
-            <Link to="/register" className="home-btn home-btn--primary lv2-btn-lg">
-              {t("landing.v2.final.ctaPrimary")}
+            <Link to="/editor/new" className="home-btn home-btn--primary lv2-btn-lg">
+              {t("landing.v2.ctaGuest")}
             </Link>
             <a href="#how-it-works" className="home-btn home-btn--secondary lv2-btn-lg">
               {t("landing.v2.final.ctaSecondary")}
@@ -408,6 +432,8 @@ export function GuestLanding() {
             <strong>{t("landing.v2.brandLineStrong")}</strong>
           </p>
           <footer className="lv2-footer">
+            <Link to="/legal/terms">{t("legal.terms.link")}</Link>
+            <Link to="/legal/privacy">{t("legal.privacy.link")}</Link>
             <Link to="/legal/tokushoho">{t("legal.tokushoho.link")}</Link>
             <Link to="/appeal">{t("home.tabAppeal")}</Link>
             <Link to="/login">{t("dashboard.login")}</Link>

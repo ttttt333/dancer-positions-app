@@ -1,5 +1,3 @@
-import { useEffect } from "react";
-import { preloadFFmpegWasm } from "../lib/ffmpegWasm";
 import { getVideoExportCanvasRef } from "../lib/videoExportCanvasRef";
 import {
   cancelVideoExportRun,
@@ -47,10 +45,6 @@ export function VideoExportHost() {
   const phaseLabel = useVideoExportRunStore((s) => s.phaseLabel);
   const qualityHint = useVideoExportRunStore((s) => s.qualityHint);
   const canvasRef = getVideoExportCanvasRef();
-
-  useEffect(() => {
-    void preloadFFmpegWasm();
-  }, []);
 
   return (
     <>
