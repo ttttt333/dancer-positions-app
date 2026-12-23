@@ -38,7 +38,7 @@ export const TERMS_JA: LegalDoc = {
       body: [
         "本サービスには、登録なしで利用する形態（以下「ゲスト利用」といいます。）、無料アカウント、および有料プラン「PRO」があります。",
         "ゲスト利用では、登録なしでその場で制作を始めることができます。ゲスト利用で作成したデータは、原則として利用者の端末内（ブラウザ）に保存されます。クラウドへの保存および共有リンクの発行にはログインが必要です。ログインが必要な操作を行った場合、本サービスは下書きを保持したうえでログインへ案内するよう努めますが、端末やブラウザの状態等により下書きが保持されない場合があります。",
-        "無料アカウントでは、クラウド保存は作品3件まで、1作品あたり10人まで、キューは20個まで、動画書き出しは10回まで利用できます。生徒共有、共同編集およびAI取り込みは、通常はPROの機能です。",
+        "無料アカウントでは、クラウド保存は作品3件まで、1作品あたり10人まで、キューは15個まで、動画書き出しは10回まで利用できます。隊形雛形は、無料アカウントでも制限なく利用できます。生徒共有、共同編集およびAI取り込みは、通常はPROの機能です。",
         "PROでは、作品数、人数、キュー数および動画書き出し回数の上限が無制限となり、生徒共有、共同編集およびAI機能を利用できます。ただし、システムの安定運用のため、技術的な制限や利用量の調整が行われる場合があります。",
         "上限を超える利用が必要な場合、利用者はプランの変更、既存データの整理等により対応するものとします。上限の到達により新規作成や書き出し等ができない場合があります。",
       ],
@@ -67,7 +67,7 @@ export const TERMS_JA: LegalDoc = {
     {
       heading: "第6条（Global Launchキャンペーン）",
       body: [
-        "当社は現在、「Global Launch」キャンペーンとして、全ユーザーに対してPRO相当の機能を無料で開放しています。キャンペーンの終了時期は未定です。",
+        "当社は現在、「Global Launch」キャンペーンとして、全ユーザーに対してPRO相当の機能を無料で開放しています。キャンペーンは2027年3月末までとし、2027年4月から通常の料金体系に戻ります。",
         "キャンペーンが終了した場合、無料アカウントの利用は第3条に定める上限に戻ります。キャンペーン期間中に作成された作品等のデータが上限を超えている場合、その閲覧、編集、書き出し、共有等の一部が制限されることがあります。",
         "キャンペーンの内容、対象および期間は、当社の判断により変更または終了されることがあります。重要な変更を行う場合は、アプリ内等で告知するよう努めます。",
         "キャンペーンによる無料開放は、将来にわたりPRO相当機能を無料で提供することを約束するものではありません。",
@@ -178,7 +178,7 @@ export const TERMS_EN: LegalDoc = {
       body: [
         "The Service is available without registration (“Guest Use”), with a free account, and under the paid plan “PRO.”",
         "With Guest Use, you can start creating immediately without registering. Data created through Guest Use is, in principle, stored on your device (in your browser). Saving to the cloud and issuing share links require you to log in. When an action requires login, the Service will endeavor to retain your draft and guide you to log in, but drafts may not be retained depending on your device, browser, or other conditions.",
-        "With a free account, cloud storage is limited to 3 works, 10 people per work, 20 cues, and 10 video exports. Student sharing, co-editing, and AI import are normally PRO features.",
+        "With a free account, cloud storage is limited to 3 works, 10 people per work, 15 cues, and 10 video exports. Formation templates are available without limit on free accounts. Student sharing, co-editing, and AI import are normally PRO features.",
         "With PRO, the limits on the number of works, people, cues, and video exports are unlimited, and student sharing, co-editing, and the AI Features are available. However, technical limits or usage adjustments may be applied to keep the system operating stably.",
         "If you need to use the Service beyond the applicable limits, you must change your plan, organize existing data, or take similar measures. Reaching a limit may prevent new creation, exports, or other actions.",
       ],
@@ -207,7 +207,7 @@ export const TERMS_EN: LegalDoc = {
     {
       heading: "6. Global Launch Campaign",
       body: [
-        "The Company is currently running a “Global Launch” campaign under which PRO-equivalent features are made available free of charge to all users. The end date of the campaign has not been determined.",
+        "The Company is currently running a “Global Launch” campaign under which PRO-equivalent features are made available free of charge to all users. The campaign runs through March 31, 2027, and regular pricing applies from April 2027.",
         "When the campaign ends, free accounts will return to the limits set out in Section 3. If works or other data created during the campaign exceed those limits, some viewing, editing, exporting, sharing, or other functions may be restricted.",
         "The content, scope, and period of the campaign may be changed or ended at the Company’s discretion. The Company will endeavor to announce material changes within the app or by other means.",
         "Free access under the campaign is not a promise to provide PRO-equivalent features free of charge in the future.",
@@ -300,7 +300,7 @@ export const PRIVACY_JA: LegalDoc = {
     {
       heading: "第1条（運営者と連絡先）",
       body: [
-        "本サービスの運営者は、MyCrate合同会社です。",
+        "本サービスの運営者は、MyCrate合同会社（代表者：酒井武、所在地：新潟県上越市岩木2452、電話番号：090-2669-9610）です。",
         "本ポリシーおよび個人情報の取り扱いに関するお問い合わせは、interush.info@gmail.com までご連絡ください。",
       ],
     },
@@ -420,7 +420,7 @@ export const PRIVACY_EN: LegalDoc = {
     {
       heading: "1. Operator and Contact",
       body: [
-        "The operator of the Service is MyCrate LLC.",
+        "The operator of the Service is MyCrate LLC (Representative: Takeshi Sakai; Address: 2452 Iwaki, Joetsu, Niigata, Japan; Phone: +81-90-2669-9610).",
         "For inquiries about this Policy and the handling of personal information, please contact interush.info@gmail.com.",
       ],
     },

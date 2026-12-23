@@ -149,7 +149,7 @@ const EN_BASE: MessageBundle = {
   "landing.campaign.annual": "Annual PRO",
   "landing.campaign.freeNow": "FREE",
   "landing.campaign.cta": "Start free — unlock everything",
-  "landing.campaign.note": "No credit card required during the campaign.",
+  "landing.campaign.note": "No credit card required. Free through March 31, 2027; regular pricing from April 2027.",
   "landing.campaign.trustBadge": "Release Campaign · All features unlocked",
   "landing.campaign.support":
     "Create formations with music, AI suggestions, unlimited queues and dancers — all free while the campaign lasts.",
@@ -657,7 +657,7 @@ const BASE_TRANSLATIONS: Record<AppLocale, MessageBundle> = {
     "landing.campaign.annual": "年額PRO",
     "landing.campaign.freeNow": "無料",
     "landing.campaign.cta": "すべて無料で始める",
-    "landing.campaign.note": "キャンペーン中はクレジットカード不要です。",
+    "landing.campaign.note": "クレジットカード不要。2027年3月末まで無料開放、2027年4月から通常料金です。",
     "landing.campaign.trustBadge": "リリースキャンペーン実施中 · 全機能アンロック",
     "landing.campaign.support":
       "音楽連動の立ち位置、AIフォーメーション提案、無制限のキューと人数まで。キャンペーン期間中はすべて無料です。",

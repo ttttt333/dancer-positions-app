@@ -5,8 +5,8 @@ import { isReleaseCampaignActive } from "./releaseCampaign";
 export const FREE_VIDEO_EXPORT_LIMIT = 10;
 /** 無料プランの最大人数（11人以上は PRO）※キャンペーン中は無制限 */
 export const FREE_MAX_DANCERS = 10;
-/** 無料プランの最大キュー数（21個以上は PRO）※キャンペーン中は無制限 */
-export const FREE_MAX_CUES = 20;
+/** 無料プランの最大キュー数（16個以上は PRO）。隊形雛形は無料でも制限なし。※キャンペーン中は無制限 */
+export const FREE_MAX_CUES = 15;
 
 export interface Entitlements {
   isPro: boolean;
