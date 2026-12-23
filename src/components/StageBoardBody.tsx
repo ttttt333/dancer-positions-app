@@ -47,6 +47,7 @@ import {
 } from "../lib/dancerSpacing";
 import { resolveAlignmentGuidesWithSnap } from "../lib/stageAlignmentGuides";
 import {
+  isStageHalfTurn,
   screenDeltaPctToStageDelta,
   screenPctToStagePct,
   stagePctToScreenPct,
@@ -4104,6 +4105,53 @@ export function StageBoardBody({
     stageResizeDraft?.stageWidthMm,
   ]);
 
+  /** 選択中ダンサーの微移動（Alt+矢印キーとスマホ矢印ボタン共通）。方向は画面方向。 */
+  const nudgeSelectedDancers = useCallback(
+    (dk: "ArrowLeft" | "ArrowRight" | "ArrowUp" | "ArrowDown", fine: boolean) => {
+      if (selectedDancerIds.length === 0) return;
+      const stepPct = fine ? 0.05 : 0.25;
+      const idSet = new Set(selectedDancerIds);
+      const flip = isStageHalfTurn(rot) ? -1 : 1;
+      updateActiveFormation((f) => ({
+        ...f,
+        dancers: f.dancers.map((x) => {
+          if (!idSet.has(x.id)) return x;
+          let xPct = x.xPct;
+          let yPct = x.yPct;
+          if (dk === "ArrowLeft" || dk === "ArrowRight") {
+            const dir = ((dk === "ArrowLeft" ? -1 : 1) * flip) as -1 | 1;
+            xPct = fine
+              ? nudgeXPctForAltArrow(xPct, dir, { stepPct })
+              : nudgeXPctForAltArrow(xPct, dir, { stageWidthMm, stepPct });
+          } else {
+            const dir = ((dk === "ArrowUp" ? -1 : 1) * flip) as -1 | 1;
+            yPct = fine
+              ? nudgeYPctForAltArrow(yPct, dir, { stepPct })
+              : nudgeYPctForAltArrow(yPct, dir, { stageDepthMm, stepPct });
+          }
+          return {
+            ...x,
+            xPct:
+              !fine &&
+              (dk === "ArrowLeft" || dk === "ArrowRight") &&
+              typeof stageWidthMm === "number" &&
+              stageWidthMm > 0
+                ? xPct
+                : round2(xPct),
+            yPct:
+              !fine &&
+              (dk === "ArrowUp" || dk === "ArrowDown") &&
+              typeof stageDepthMm === "number" &&
+              stageDepthMm > 0
+                ? yPct
+                : round2(yPct),
+          };
+        }),
+      }));
+    },
+    [selectedDancerIds, updateActiveFormation, stageWidthMm, stageDepthMm, rot]
+  );
+
   const cancelShapePreview = useCallback(() => {
     setShapePreviewById(null);
     setShapePreviewMeta(null);
@@ -4170,52 +4218,7 @@ export function StageBoardBody({
       const dk = resolveStageArrowNudgeKey(e);
       if (!dk) return;
       e.preventDefault();
-      const stepPct = e.shiftKey ? 0.05 : 0.25;
-      const shiftFine = e.shiftKey;
-      const idSet = new Set(selectedDancerIds);
-      updateActiveFormation((f) => ({
-        ...f,
-        dancers: f.dancers.map((x) => {
-          if (!idSet.has(x.id)) return x;
-          let xPct = x.xPct;
-          let yPct = x.yPct;
-          if (dk === "ArrowLeft" || dk === "ArrowRight") {
-            const dir: -1 | 1 = dk === "ArrowLeft" ? -1 : 1;
-            xPct = shiftFine
-              ? nudgeXPctForAltArrow(xPct, dir, { stepPct })
-              : nudgeXPctForAltArrow(xPct, dir, {
-                  stageWidthMm,
-                  stepPct,
-                });
-          } else {
-            const dir: -1 | 1 = dk === "ArrowUp" ? -1 : 1;
-            yPct = shiftFine
-              ? nudgeYPctForAltArrow(yPct, dir, { stepPct })
-              : nudgeYPctForAltArrow(yPct, dir, {
-                  stageDepthMm,
-                  stepPct,
-                });
-          }
-          return {
-            ...x,
-            // mm スナップ結果は round2 しない（5cm 格子の崩れ防止）
-            xPct:
-              !shiftFine &&
-              (dk === "ArrowLeft" || dk === "ArrowRight") &&
-              typeof stageWidthMm === "number" &&
-              stageWidthMm > 0
-                ? xPct
-                : round2(xPct),
-            yPct:
-              !shiftFine &&
-              (dk === "ArrowUp" || dk === "ArrowDown") &&
-              typeof stageDepthMm === "number" &&
-              stageDepthMm > 0
-                ? yPct
-                : round2(yPct),
-          };
-        }),
-      }));
+      nudgeSelectedDancers(dk, e.shiftKey);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -4235,6 +4238,7 @@ export function StageBoardBody({
     rotationPreviewById,
     tidyPreviewById,
     cancelShapePreview,
+    nudgeSelectedDancers,
   ]);
 
   /**
@@ -6413,6 +6417,7 @@ export function StageBoardBody({
       }
       onSizeGestureBegin={onGestureHistoryBegin}
       onSizeGestureEnd={onGestureHistoryEnd}
+      onNudge={nudgeSelectedDancers}
       onAlign={(edge) =>
         applySelectedTransform((dancers, ids) =>
           alignSelectedDancers(dancers, ids, edge)

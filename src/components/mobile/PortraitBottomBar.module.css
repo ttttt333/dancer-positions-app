@@ -22,7 +22,8 @@
 
 .editBtn {
   width: clamp(30px, 10vw, 40px) !important;
-  height: clamp(34px, 10vw, 40px) !important;
+  height: 44px !important;
+  touch-action: manipulation;
   border-radius: 10px !important;
   flex-shrink: 0;
 }
@@ -35,12 +36,13 @@
   justify-content: center;
   gap: clamp(2px, 1vw, 4px);
   padding: 0 2px;
-  height: 40px;
+  height: 44px;
 }
 
 .cueNavBtn {
   width: clamp(28px, 9vw, 36px) !important;
-  height: clamp(32px, 9vw, 36px) !important;
+  height: 44px !important;
+  touch-action: manipulation;
   border-radius: 9px !important;
   flex-shrink: 0;
 }
@@ -58,13 +60,13 @@
 
 .deleteCueBtn {
   flex: 0 0 auto;
-  height: 36px;
+  height: 44px;
   padding: 0 clamp(6px, 2.5vw, 10px);
   border-radius: 9px;
   border: 1px solid rgba(196, 30, 58, 0.55);
   color: #fca5a5;
   background: rgba(196, 30, 58, 0.16);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.03em;
   cursor: pointer;
@@ -134,7 +136,7 @@
 }
 
 .menuBtnLabel {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   color: #93c5fd;
   text-transform: uppercase;
@@ -172,7 +174,7 @@
 }
 
 .changeBtnLabel {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.04em;
   line-height: 1;

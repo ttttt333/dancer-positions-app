@@ -69,7 +69,7 @@ const TAP_MAX_MOVE_PX = 10;
  * この距離を超えたらキュー枠ドラッグを開始（長押しメニューはキャンセル）。
  * 端ヒット時は pointerdown で即武装するため、主に帯中央の移動用。
  */
-const CUE_DRAG_ARM_PX = 5;
+const CUE_DRAG_ARM_PX = 8;
 
 interface Props {
   audioUrl: string | null;
