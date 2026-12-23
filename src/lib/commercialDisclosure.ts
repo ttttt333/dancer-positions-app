@@ -17,12 +17,12 @@ export type ProCheckoutPlan = "monthly" | "annual";
 
 export const SERVICE_NAME = "CHOREOCORE";
 
-/** 事業者・連絡先（空欄は運営記入が必要） */
+/** 事業者・連絡先 */
 export const BUSINESS = {
   name: "MyCrate合同会社",
-  representative: "［要記入：代表者氏名］",
-  address: "［要記入：登記上の所在地（郵便番号〜番地）］",
-  phone: "［要記入：連絡可能な電話番号］",
+  representative: "酒井武",
+  address: "新潟県上越市岩木2452",
+  phone: "090-2669-9610",
   email: "interush.info@gmail.com",
   /** 代表者と同一の場合の表記 */
   operationsManager: "代表者に同じ",
@@ -108,7 +108,7 @@ export const TOKUSHOHO_ROWS: ReadonlyArray<TokushohoRow> = [
   { label: "所在地", value: BUSINESS.address },
   {
     label: "電話番号",
-    value: `${BUSINESS.phone}\n※ 所在地・電話番号の一部省略可否は専門家確認のうえ、必要に応じて「請求があった場合に遅滞なく開示」へ差し替えてください。`,
+    value: BUSINESS.phone,
   },
   { label: "メールアドレス", value: BUSINESS.email },
   { label: "運営統括責任者", value: BUSINESS.operationsManager },
@@ -174,7 +174,7 @@ export function buildDefaultTokushohoBody(): string {
   const lines = [
     "特定商取引法に基づく表記",
     "",
-    "本ページは一般的な情報開示のためのものです。［要記入］の項目は事業者情報が確定次第更新してください。",
+    "本ページは、特定商取引法に基づく表記です。",
     "",
   ];
   for (const row of TOKUSHOHO_ROWS) {

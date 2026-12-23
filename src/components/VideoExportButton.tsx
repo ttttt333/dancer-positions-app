@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState, type CSSProperties } from "react";
+import { useCallback, useMemo, useState, type CSSProperties } from "react";
 import type { ChoreographyProjectJson } from "../types/choreography";
 import { buildVideoExportOptions } from "../lib/buildVideoExportOptions";
 import { formatSecToClock } from "../lib/buildRangeExcerptProject";
@@ -8,7 +8,6 @@ import { getVideoExportCanvasRef } from "../lib/videoExportCanvasRef";
 import {
   checkVideoExportCapabilities,
   formatVideoExportCapabilityHint,
-  getDirectMp4RecorderMimeType,
 } from "../lib/videoExportCapabilities";
 import { formatVideoExportError } from "../lib/videoExportErrors";
 import {
@@ -19,7 +18,6 @@ import {
   type VideoExportQualityId,
   type VideoExportQualityPreset,
 } from "../lib/videoExportQualityPresets";
-import { preloadFFmpegWasm } from "../lib/ffmpegWasm";
 import { useVideoExport } from "../hooks/useVideoExport";
 import { useVideoExportGate } from "../hooks/useVideoExportGate";
 import { useExportToast } from "../hooks/useExportToast";
@@ -79,13 +77,6 @@ export function VideoExportButton({
   const selected =
     VIDEO_EXPORT_QUALITY_PRESETS.find((p) => p.id === qualityId) ??
     DEFAULT_VIDEO_EXPORT_QUALITY;
-
-  useEffect(() => {
-    if (getDirectMp4RecorderMimeType() && typeof VideoEncoder === "undefined") {
-      return;
-    }
-    void preloadFFmpegWasm();
-  }, []);
 
   const run = useCallback(
     async (quality: VideoExportQualityPreset) => {

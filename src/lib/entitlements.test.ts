@@ -32,7 +32,7 @@ describe("entitlements", () => {
 
   it("exports FREE limit constants for non-campaign use", () => {
     expect(FREE_MAX_DANCERS).toBe(10);
-    expect(FREE_MAX_CUES).toBe(20);
+    expect(FREE_MAX_CUES).toBe(15);
     expect(FREE_VIDEO_EXPORT_LIMIT).toBe(10);
   });
 

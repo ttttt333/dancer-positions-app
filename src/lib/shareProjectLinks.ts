@@ -164,3 +164,29 @@ export function buildCueSheetCsv(
 export function downloadCueSheetCsv(filename: string, csv: string): void {
   downloadTextFile(filename, `\uFEFF${csv}`, "text/csv;charset=utf-8");
 }
+
+/**
+ * OS の共有シート（LINE 等へワンタップ）で URL を共有する。
+ * 共有シートが無い／失敗した環境ではリンクコピーへフォールバックする。
+ * ユーザーが共有シートを閉じた場合（AbortError）はコピーせず "cancelled"。
+ */
+export async function shareUrlWithSheet(options: {
+  title: string;
+  text?: string;
+  url: string;
+}): Promise<"shared" | "copied" | "cancelled" | "failed"> {
+  const { title, text, url } = options;
+  if (!url) return "failed";
+  if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+    try {
+      await navigator.share({ title, text, url });
+      return "shared";
+    } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") {
+        return "cancelled";
+      }
+      /* 共有シート失敗時はコピーへ */
+    }
+  }
+  return (await copyTextToClipboard(url)) ? "copied" : "failed";
+}

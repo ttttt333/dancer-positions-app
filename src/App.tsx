@@ -12,6 +12,7 @@ import { VideoPage } from "./pages/VideoPage";
 import { BillingCanceledPage, BillingSuccessPage } from "./pages/BillingPages";
 import { PlanConfirmationPage } from "./pages/billing/PlanConfirmationPage";
 import { TokushohoPage } from "./pages/legal/TokushohoPage";
+import { LegalDocPage } from "./pages/legal/LegalDocPage";
 import { UpdateLogPage } from "./pages/UpdateLogPage";
 import { AppealPage } from "./pages/appeal/AppealPage";
 import { MobileFormationEditorDemoPage } from "./pages/MobileFormationEditorDemoPage";
@@ -308,6 +309,8 @@ function AppShell() {
             <Route path="/billing/canceled" element={<BillingCanceledPage />} />
             <Route path="/billing/confirm" element={<PlanConfirmationPage />} />
             <Route path="/legal/tokushoho" element={<TokushohoPage />} />
+            <Route path="/legal/terms" element={<LegalDocPage kind="terms" />} />
+            <Route path="/legal/privacy" element={<LegalDocPage kind="privacy" />} />
             <Route path="/join/:token" element={<JoinCollabPage />} />
             <Route path="/editor/:projectId" element={
               <Suspense fallback={<div style={{ padding: 24, color: "#94a3b8" }}>Loading…</div>}>

@@ -16,6 +16,7 @@ import {
   downloadCueSheetCsv,
   downloadTextFile,
   projectShareLinks,
+  shareUrlWithSheet,
   shareLinksSafeFilenameBase,
 } from "../lib/shareProjectLinks";
 import {
@@ -159,7 +160,8 @@ function ActionBtn({
         fontSize: 12,
             fontWeight: 600,
         letterSpacing: "0.02em",
-        padding: "8px 14px",
+        padding: "8px 16px",
+        minHeight: 44,
         borderRadius: 999,
         cursor: disabled ? "not-allowed" : "pointer",
         opacity: disabled ? 0.42 : 1,
@@ -385,6 +387,22 @@ export function ShareLinksSheetContent({
     window.setTimeout(() => setFlash((cur) => (cur === key ? null : cur)), 2000);
   }, []);
 
+  const onShare = async (kind: ShareKind) => {
+    const u = kind === "collab" ? collabUrl : viewUrl;
+    const result = await shareUrlWithSheet({
+      title: `ChoreoCore: ${title}`,
+      text:
+        kind === "collab"
+          ? t("shareSheet.shareCollabText")
+          : t("shareSheet.shareViewText"),
+      url: u,
+    });
+    if (result === "copied") {
+      setCopyKind(kind);
+      window.setTimeout(() => setCopyKind((cur) => (cur === kind ? null : cur)), 2000);
+    }
+  };
+
   const onCopy = async (kind: ShareKind) => {
     const u = kind === "collab" ? collabUrl : viewUrl;
     const ok = await copyTextToClipboard(u);
@@ -554,8 +572,11 @@ export function ShareLinksSheetContent({
           {url || t("shareSheet.urlPlaceholder")}
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-          <ActionBtn variant="gold" onClick={() => void onCopy(kind)} disabled={!url}>
-            {copyKind === kind ? t("shareSheet.copied") : t("shareSheet.copyUrl")}
+          <ActionBtn variant="gold" onClick={() => void onShare(kind)} disabled={!url}>
+            {copyKind === kind ? t("shareSheet.copied") : t("shareSheet.shareUrl")}
+          </ActionBtn>
+          <ActionBtn variant="ghost" onClick={() => void onCopy(kind)} disabled={!url}>
+            {t("shareSheet.copyUrl")}
           </ActionBtn>
           <ActionBtn
             variant="ghost"

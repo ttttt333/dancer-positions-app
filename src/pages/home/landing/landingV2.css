@@ -1292,3 +1292,23 @@
     animation: none;
   }
 }
+
+/* 3段階（登録なし／無料アカウント／PRO）料金カード */
+@media (min-width: 900px) {
+  .lv2-pricing--tiers {
+    grid-template-columns: 1fr 1fr 1fr;
+    max-width: 1080px;
+  }
+}
+.lv2-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+}
+.lv2-price-card .home-btn {
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
