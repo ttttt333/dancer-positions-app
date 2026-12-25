@@ -688,5 +688,8 @@
   "editor.comp.k128": "Video exportieren",
   "editor.comp.k129": "Foto-Cue",
   "editor.comp.k130": "Cue aus einem Foto setzen",
-  "home.tabAppeal": "Highlights"
+  "home.tabAppeal": "Highlights",
+  "toast.undo": "Rückgängig",
+  "toast.cueDuplicated": "Cue dupliziert",
+  "toast.dancersDuplicated": "{n} Tänzer dupliziert"
 }

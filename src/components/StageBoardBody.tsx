@@ -93,6 +93,8 @@ import { LightingPresetPickModal } from "./LightingPresetPickModal";
 import { sortCuesByStart } from "../core/timelineController";
 import { usePlaybackUiStore } from "../store/usePlaybackUiStore";
 import { showAppToast } from "../store/appToastStore";
+import { useI18n } from "../i18n/I18nContext";
+import { removeDuplicatedDancers } from "../lib/undoDuplicate";
 import {
   dancerClipboardLabel,
   pasteDancersIntoCue,
@@ -372,6 +374,7 @@ export function StageBoardBody({
     onFloorLineScopeChange,
   });
   const audienceEdge = audienceEdgeOverride ?? projectAudienceEdge;
+  const { t } = useI18n();
 
   const {
     stageResizeDraft,
@@ -1866,6 +1869,18 @@ export function StageBoardBody({
       }));
       setSelectedDancerIds(newIds);
       setStageContextMenu(null);
+      const originalIds = snapshots.map((d) => d.id);
+      showAppToast({
+        kind: "success",
+        title: t("toast.dancersDuplicated", { n: newIds.length }),
+        action: {
+          label: t("toast.undo"),
+          onAction: () => {
+            setProject((p) => removeDuplicatedDancers(p, fid, newIds));
+            setSelectedDancerIds(originalIds);
+          },
+        },
+      });
     },
     [
       writeFormation,
@@ -1874,6 +1889,8 @@ export function StageBoardBody({
       viewMode,
       stageInteractionsEnabled,
       playbackOrPreview,
+      setSelectedDancerIds,
+      t,
     ],
   );
 

@@ -20,6 +20,9 @@ import { pickCueAfterDelete } from "../lib/cueSelectionAfterDelete";
 import { listFormationBoxItemsByCount, saveFormationToBox } from "../lib/formationBox";
 import { dancersForLayoutPreset } from "../lib/formationLayouts";
 import type { ChoreographyProjectJson, Cue } from "../types/choreography";
+import { useI18n } from "../i18n/I18nContext";
+import { showAppToast } from "../store/appToastStore";
+import { removeDuplicatedCue } from "../lib/undoDuplicate";
 
 type Params = {
   project: ChoreographyProjectJson;
@@ -53,6 +56,26 @@ export function useTimelineCueActions({
   assertCanAddCue,
   assertCanSetDancerCount,
 }: Params) {
+  const { t } = useI18n();
+
+  /** 複製直後の誤操作リカバリー: 複製分だけを消す「元に戻す」トースト */
+  const showDuplicateCueUndoToast = useCallback(
+    (newCueId: string, sourceCueId: string) => {
+      showAppToast({
+        kind: "success",
+        title: t("toast.cueDuplicated"),
+        action: {
+          label: t("toast.undo"),
+          onAction: () => {
+            setProject((p) => removeDuplicatedCue(p, newCueId, sourceCueId));
+            onSelectedCueIdsChange([sourceCueId]);
+            notifyFormationChosenWhenStopped(onFormationChosenFromCueList);
+          },
+        },
+      });
+    },
+    [t, setProject, onSelectedCueIdsChange, onFormationChosenFromCueList]
+  );
   const addCueStartingAtTime = useCallback(
     (t0Raw: number, spanSec = DEFAULT_CUE_SPAN_WITH_AUDIO_SEC) => {
       if (project.viewMode === "view") return;
@@ -358,6 +381,8 @@ export function useTimelineCueActions({
     (source: Cue) => {
       if (project.viewMode === "view") return;
       if (assertCanAddCue && !assertCanAddCue()) return;
+      if (project.cues.length >= 100) return;
+      if (!project.formations.some((f) => f.id === source.formationId)) return;
       const newCueId = crypto.randomUUID();
       let appliedT: number | null = null;
       setProject((p) => {
@@ -386,11 +411,14 @@ export function useTimelineCueActions({
       }
       onSelectedCueIdsChange([newCueId]);
       notifyFormationChosenWhenStopped(onFormationChosenFromCueList);
+      showDuplicateCueUndoToast(newCueId, source.id);
     },
     [
       project.viewMode,
       project.trimStartSec,
       project.trimEndSec,
+      project.cues.length,
+      project.formations,
       setProject,
       onFormationChosenFromCueList,
       onSelectedCueIdsChange,
@@ -398,6 +426,7 @@ export function useTimelineCueActions({
       trimStartSec,
       trimEndSec,
       assertCanAddCue,
+      showDuplicateCueUndoToast,
     ]
   );
 
@@ -409,6 +438,8 @@ export function useTimelineCueActions({
     (source: Cue, t0Raw: number) => {
       if (project.viewMode === "view") return;
       if (assertCanAddCue && !assertCanAddCue()) return;
+      if (project.cues.length >= 100) return;
+      if (!project.formations.some((f) => f.id === source.formationId)) return;
       const newCueId = crypto.randomUUID();
       let appliedT = 0;
       setProject((p) => {
@@ -479,9 +510,12 @@ export function useTimelineCueActions({
       });
       onSelectedCueIdsChange([newCueId]);
       notifyFormationChosenWhenStopped(onFormationChosenFromCueList);
+      showDuplicateCueUndoToast(newCueId, source.id);
     },
     [
       project.viewMode,
+      project.cues.length,
+      project.formations,
       setProject,
       trimStartSec,
       trimEndSec,
@@ -489,6 +523,7 @@ export function useTimelineCueActions({
       onSelectedCueIdsChange,
       durationRef,
       assertCanAddCue,
+      showDuplicateCueUndoToast,
     ]
   );
 

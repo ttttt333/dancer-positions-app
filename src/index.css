@@ -1178,7 +1178,7 @@ html.choreo-public-view-html::backdrop {
   }
   .choreo-viewer-bars__mini-btn {
     min-width: 44px;
-    min-height: 28px;
+    min-height: 40px;
     padding: 4px 8px;
     border-radius: 8px;
     border: 1px solid rgba(71, 85, 105, 0.85);
@@ -1260,7 +1260,7 @@ html.choreo-public-view-html::backdrop {
   .choreo-viewer-bars__video-btn {
     flex: 0 0 auto;
     min-width: 44px;
-    min-height: 36px;
+    min-height: 44px;
     padding: 0 8px;
     border-radius: 10px;
     border: 1px solid rgba(71, 85, 105, 0.9);
@@ -1291,7 +1291,7 @@ html.choreo-public-view-html::backdrop {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: 3px;
     width: 100%;
     max-width: min(100%, 420px);
     margin: 0 auto;
@@ -1313,15 +1313,15 @@ html.choreo-public-view-html::backdrop {
     padding: 0;
   }
   .choreo-viewer-bars--portrait .choreo-viewer-bars__seek-btn {
-    min-width: 36px;
-    min-height: 40px;
-    font-size: 11px;
+    min-width: 40px;
+    min-height: 44px;
+    font-size: 12px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
   }
   .choreo-viewer-bars--portrait .choreo-viewer-bars__cue-btn {
     min-width: 40px;
-    min-height: 40px;
+    min-height: 44px;
     opacity: 1;
   }
   .choreo-viewer-bars--portrait .choreo-viewer-bars__cue-btn:disabled {
@@ -1337,8 +1337,8 @@ html.choreo-public-view-html::backdrop {
   }
   .choreo-viewer-bars__rate-select {
     flex-shrink: 0;
-    min-width: 52px;
-    min-height: 40px;
+    min-width: 48px;
+    min-height: 44px;
     padding: 4px 6px;
     border-radius: 10px;
     border: 1px solid rgba(71, 85, 105, 0.9);
@@ -1350,7 +1350,7 @@ html.choreo-public-view-html::backdrop {
     cursor: pointer;
   }
   .choreo-viewer-bars--portrait .choreo-viewer-bars__rate-select {
-    min-height: 40px;
+    min-height: 44px;
   }
   .choreo-public-view-root--landscape .stage-board-fit-viewport-inner {
     /* 帯余白を潰してステージを画面いっぱいに近づける */
@@ -1494,7 +1494,7 @@ html.choreo-public-view-html::backdrop {
   .choreo-viewer-bars__rail-collapse {
     flex: 0 0 auto;
     align-self: stretch;
-    min-height: 28px;
+    min-height: 40px;
     padding: 2px 8px;
     border-radius: 8px;
     border: 1px solid rgba(71, 85, 105, 0.9);
@@ -1520,8 +1520,8 @@ html.choreo-public-view-html::backdrop {
   }
   .choreo-viewer-bars__rail-open,
   .choreo-viewer-bars__mini-play {
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     padding: 0;
     border-radius: 999px;
     display: inline-flex;
@@ -1562,7 +1562,7 @@ html.choreo-public-view-html::backdrop {
   }
   .choreo-viewer-bars--landscape .choreo-viewer-bars__video-btn {
     width: 100%;
-    min-height: 34px;
+    min-height: 40px;
   }
   .choreo-viewer-bars__left-transport {
     display: flex;
@@ -1592,12 +1592,12 @@ html.choreo-public-view-html::backdrop {
     min-width: 0;
   }
   .choreo-viewer-bars--landscape .choreo-viewer-bars__seek-btn {
-    min-height: 34px;
-    font-size: 11px;
+    min-height: 40px;
+    font-size: 12px;
     font-weight: 700;
   }
   .choreo-viewer-bars--landscape .choreo-viewer-bars__cue-btn {
-    min-height: 38px;
+    min-height: 40px;
   }
   .choreo-viewer-bars--landscape .choreo-viewer-bars__cue-btn:disabled {
     opacity: 0.35;
@@ -1609,8 +1609,8 @@ html.choreo-public-view-html::backdrop {
     color: #f8fafc;
   }
   .choreo-viewer-bars--landscape .choreo-viewer-bars__rate-select {
-    min-height: 34px;
-    font-size: 11px;
+    min-height: 40px;
+    font-size: 12px;
   }
   .choreo-viewer-bars--landscape .choreo-viewer-bars__time {
     font-size: 11px;
@@ -1619,7 +1619,7 @@ html.choreo-public-view-html::backdrop {
     padding: 2px 0;
   }
   .choreo-viewer-bars--landscape .choreo-viewer-member-mode__seg {
-    min-height: 34px;
+    min-height: 40px;
     font-size: 12px;
     padding: 6px 4px;
   }
@@ -2268,8 +2268,27 @@ html.choreo-stage-video-export #stage-export-root {
   line-height: 1.4;
 }
 
+.export-toast-action {
+  flex-shrink: 0;
+  align-self: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(129, 140, 248, 0.7);
+  background: rgba(67, 56, 202, 0.45);
+  color: #e0e7ff;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
 .export-toast-close {
   flex-shrink: 0;
+  align-self: center;
+  min-width: 44px;
+  min-height: 44px;
   border: none;
   background: transparent;
   color: #94a3b8;

@@ -688,5 +688,8 @@
   "editor.comp.k128": "Exportar vídeo",
   "editor.comp.k129": "Cue por foto",
   "editor.comp.k130": "Definir cue a partir de uma foto",
-  "home.tabAppeal": "Destaques"
+  "home.tabAppeal": "Destaques",
+  "toast.undo": "Desfazer",
+  "toast.cueDuplicated": "Cue duplicado",
+  "toast.dancersDuplicated": "{n} dançarino(s) duplicado(s)"
 }
