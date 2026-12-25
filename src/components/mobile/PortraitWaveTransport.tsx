@@ -40,6 +40,7 @@ import {
   PORTRAIT_WAVE_PLAYHEAD_FOLLOW_FRAC,
 } from "../../lib/timelineWaveGeometry";
 import { PLAYHEAD_SCRUB_ARM_PX } from "../../lib/waveLongPress";
+import { hideLongPressHint, showLongPressHint } from "../../store/longPressHintStore";
 import { computeZoomToSelectedCue } from "../../lib/waveCueEditZoom";
 import {
   CUE_DRAG_EDGE_SCROLL_PAN_STRENGTH,
@@ -862,6 +863,7 @@ export const PortraitWaveTransport = forwardRef<PortraitWaveTransportHandle, Pro
       window.clearTimeout(longPressTimerRef.current);
       longPressTimerRef.current = null;
     }
+    hideLongPressHint();
   }, []);
 
   const armCanvasDrag = useCallback(
@@ -1037,7 +1039,14 @@ export const PortraitWaveTransport = forwardRef<PortraitWaveTransportHandle, Pro
         return;
       }
 
+      showLongPressHint({
+        clientX: e.clientX,
+        clientY: e.clientY,
+        labelKey: "longPress.menuHint",
+        durationMs: LONG_PRESS_MS,
+      });
       longPressTimerRef.current = window.setTimeout(() => {
+        hideLongPressHint();
         longPressFiredRef.current = true;
         pointerDownRef.current = null;
         pointerDownOriginRef.current = null;

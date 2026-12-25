@@ -691,5 +691,8 @@
   "home.tabAppeal": "Highlights",
   "toast.undo": "Rückgängig",
   "toast.cueDuplicated": "Cue dupliziert",
-  "toast.dancersDuplicated": "{n} Tänzer dupliziert"
+  "toast.dancersDuplicated": "{n} Tänzer dupliziert",
+  "longPress.menuHint": "Weiter halten für das Menü",
+  "longPress.routeHint": "Weiter halten für die Route",
+  "longPress.hold2xHint": "Weiter halten für 2x"
 }

@@ -16,6 +16,7 @@ import {
   tryStartViewerPlaybackFromUserGesture,
 } from "../lib/viewerPlayback";
 import { WAVE_LONG_PRESS_CANCEL_PX } from "../lib/waveLongPress";
+import { hideLongPressHint, showLongPressHint } from "../store/longPressHintStore";
 
 /** 閲覧ステージ長押しで 2 倍速に入るまでの待ち（YouTube 風） */
 const VIEWER_HOLD_2X_MS = 420;
@@ -86,6 +87,7 @@ export function useViewerHoldToDoubleSpeed({
   }, []);
 
   const endBoost = useCallback(() => {
+    hideLongPressHint();
     clearTimer();
     pointerIdRef.current = null;
     suppressNativeUiRef.current = false;
@@ -98,6 +100,7 @@ export function useViewerHoldToDoubleSpeed({
   }, [clearTimer]);
 
   const beginBoost = useCallback(() => {
+    hideLongPressHint();
     const p = projectRef.current;
     if (!p || boostingRef.current) return;
     const base = restoreRateRef.current;
@@ -143,6 +146,12 @@ export function useViewerHoldToDoubleSpeed({
       );
       suppressNativeUiRef.current = true;
       clearTimer();
+      showLongPressHint({
+        clientX: e.clientX,
+        clientY: e.clientY,
+        labelKey: "longPress.hold2xHint",
+        durationMs: VIEWER_HOLD_2X_MS,
+      });
       timerRef.current = window.setTimeout(() => {
         timerRef.current = null;
         if (pointerIdRef.current !== e.pointerId) return;
@@ -210,6 +219,7 @@ export function useViewerHoldToDoubleSpeed({
         ev.clientY - originRef.current.y
       );
       if (dist > WAVE_LONG_PRESS_CANCEL_PX) {
+        hideLongPressHint();
         clearTimer();
         pointerIdRef.current = null;
         suppressNativeUiRef.current = false;
