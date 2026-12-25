@@ -2178,6 +2178,87 @@ html.choreo-stage-video-export #stage-export-root {
   color: #94a3b8;
 }
 
+/* 長押し予告: 押している間にリングが満ちて「そのまま押すと〜」と伝える。
+   短いタップで点滅しないよう表示は 150ms 遅らせる。 */
+.long-press-hint {
+  position: fixed;
+  inset: 0;
+  z-index: 230;
+  pointer-events: none;
+}
+
+.long-press-hint__ring {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  margin: -28px 0 0 -28px;
+  border-radius: 50%;
+  border: 3px solid rgba(148, 163, 184, 0.35);
+  opacity: 0;
+  animation-name: long-press-hint-ring;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.long-press-hint__ring::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 3px solid transparent;
+  border-top-color: #818cf8;
+  border-right-color: #818cf8;
+}
+
+@keyframes long-press-hint-ring {
+  0% {
+    opacity: 0;
+    transform: scale(0.82) rotate(0deg);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(360deg);
+  }
+}
+
+.long-press-hint__label {
+  position: absolute;
+  max-width: min(184px, calc(100vw - 16px));
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(129, 140, 248, 0.55);
+  background: rgba(15, 23, 42, 0.92);
+  color: #e0e7ff;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  width: max-content;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  animation: long-press-hint-label-in 140ms ease-out 150ms forwards;
+}
+
+@keyframes long-press-hint-label-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .long-press-hint__ring {
+    animation-name: long-press-hint-label-in;
+    animation-delay: 150ms;
+    transform: none;
+  }
+}
+
 /* 動画エクスポート完了・エラー通知 */
 .export-toast {
   position: fixed;

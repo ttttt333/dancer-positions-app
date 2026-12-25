@@ -22,6 +22,7 @@ import {
   WAVE_LONG_PRESS_MS,
 } from "../lib/waveLongPress";
 import { useTimelineWaveBridgeStore } from "../store/timelineWaveBridgeStore";
+import { hideLongPressHint, showLongPressHint } from "../store/longPressHintStore";
 
 type PendingLongPress = {
   timer: number;
@@ -94,6 +95,7 @@ export function useWaveCanvasLongPressGate({
       window.clearTimeout(pendingRef.current.timer);
       pendingRef.current = null;
     }
+    hideLongPressHint();
   }, []);
 
   const onWaveCanvasPointerDown = useCallback(
@@ -236,6 +238,7 @@ export function useWaveCanvasLongPressGate({
         if (dist <= WAVE_LONG_PRESS_CANCEL_PX) return;
         const downEvent = pending.downEvent;
         pendingRef.current = null;
+        hideLongPressHint();
         cleanupListeners();
         if (!longPressFired) {
           basePointerDown(downEvent);
@@ -263,7 +266,14 @@ export function useWaveCanvasLongPressGate({
         }
       };
 
+      showLongPressHint({
+        clientX: originX,
+        clientY: originY,
+        labelKey: "longPress.routeHint",
+        durationMs: WAVE_LONG_PRESS_MS,
+      });
       const timer = window.setTimeout(() => {
+        hideLongPressHint();
         if (!pendingRef.current || pendingRef.current.pointerId !== pointerId) return;
         pendingRef.current = null;
         longPressFired = true;

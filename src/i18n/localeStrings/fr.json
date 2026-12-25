@@ -691,5 +691,8 @@
   "home.tabAppeal": "Atouts",
   "toast.undo": "Annuler",
   "toast.cueDuplicated": "Cue dupliqué",
-  "toast.dancersDuplicated": "{n} danseur(s) dupliqué(s)"
+  "toast.dancersDuplicated": "{n} danseur(s) dupliqué(s)",
+  "longPress.menuHint": "Maintenez pour le menu",
+  "longPress.routeHint": "Maintenez pour le trajet",
+  "longPress.hold2xHint": "Maintenez pour le 2x"
 }

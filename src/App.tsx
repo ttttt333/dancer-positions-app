@@ -2,6 +2,7 @@ import { Component, Fragment, lazy, Suspense, type ReactNode, type ErrorInfo, us
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigate, useParams } from "react-router-dom";
 import { LanguageSwitcher } from "./components/LanguageSwitcher";
 import { AppToastHost } from "./components/AppToastHost";
+import { LongPressHintOverlay } from "./components/LongPressHintOverlay";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { useUserLibraryCloudSync } from "./hooks/useUserLibraryCloudSync";
 import { flushOfflineProjectOutbox } from "./lib/flushOfflineProjectOutbox";
@@ -291,6 +292,7 @@ function AppShell() {
     <Fragment>
       {!hideFloatingLocale ? <LanguageSwitcher variant="floating" /> : null}
       <AppToastHost />
+      <LongPressHintOverlay />
       <div className="app-shell">
         <AuthProvider>
           <UserLibraryCloudSyncBridge />

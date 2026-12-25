@@ -691,5 +691,8 @@
   "home.tabAppeal": "Destaques",
   "toast.undo": "Desfazer",
   "toast.cueDuplicated": "Cue duplicado",
-  "toast.dancersDuplicated": "{n} dançarino(s) duplicado(s)"
+  "toast.dancersDuplicated": "{n} dançarino(s) duplicado(s)",
+  "longPress.menuHint": "Continue segurando para o menu",
+  "longPress.routeHint": "Continue segurando para a rota",
+  "longPress.hold2xHint": "Continue segurando para 2x"
 }
