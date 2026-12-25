@@ -14,10 +14,13 @@ export const useAppToastStore = create<AppToastState>((set) => ({
   show: (payload) => {
     if (timer != null) window.clearTimeout(timer);
     set({ toast: payload });
-    timer = window.setTimeout(() => {
-      set({ toast: null });
-      timer = null;
-    }, 3600);
+    timer = window.setTimeout(
+      () => {
+        set({ toast: null });
+        timer = null;
+      },
+      payload.durationMs ?? (payload.action ? 6000 : 3600)
+    );
   },
   dismiss: () => {
     if (timer != null) window.clearTimeout(timer);

@@ -32,6 +32,18 @@ export function ExportToast({ toast, onDismiss }: Props) {
           <p className="export-toast-description">{toast.description}</p>
         ) : null}
       </div>
+      {toast.action ? (
+        <button
+          type="button"
+          className="export-toast-action"
+          onClick={() => {
+            toast.action?.onAction();
+            onDismiss();
+          }}
+        >
+          {toast.action.label}
+        </button>
+      ) : null}
       <button
         type="button"
         className="export-toast-close"

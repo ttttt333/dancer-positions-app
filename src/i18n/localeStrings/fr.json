@@ -688,5 +688,8 @@
   "editor.comp.k128": "Exporter la vidéo",
   "editor.comp.k129": "Cue photo",
   "editor.comp.k130": "Définir le cue à partir d’une photo",
-  "home.tabAppeal": "Atouts"
+  "home.tabAppeal": "Atouts",
+  "toast.undo": "Annuler",
+  "toast.cueDuplicated": "Cue dupliqué",
+  "toast.dancersDuplicated": "{n} danseur(s) dupliqué(s)"
 }
