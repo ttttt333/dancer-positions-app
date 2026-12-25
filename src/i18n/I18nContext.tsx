@@ -9,7 +9,12 @@ import {
 } from "react";
 import { interpolate } from "./interpolate";
 import { TRANSLATIONS } from "./translations";
-import { isAppLocale, LOCALE_STORAGE_KEY, type AppLocale } from "./types";
+import {
+  detectAppLocale,
+  isAppLocale,
+  LOCALE_STORAGE_KEY,
+  type AppLocale,
+} from "./types";
 
 type I18nContextValue = {
   locale: AppLocale;
@@ -27,8 +32,13 @@ function readInitialLocale(): AppLocale {
     /* ignore */
   }
 
-  // プロダクトのベースは日本語。他言語はヘッダーの LanguageSwitcher で選択。
-  return "ja";
+  // 初回訪問はブラウザの言語設定に合わせる（海外からの入口を言語で止めない）。
+  // 一度選んだ言語は localStorage が優先され、LanguageSwitcher で変更できる。
+  try {
+    return detectAppLocale(navigator.languages);
+  } catch {
+    return "ja";
+  }
 }
 
 function htmlLangFor(locale: AppLocale): string {

@@ -29,6 +29,7 @@ import { shell } from "../theme/choreoShell";
 import { isSupabaseBackend } from "../lib/supabaseClient";
 import { supabaseEnsureEditToken } from "../lib/supabaseProjects";
 import { projectApi } from "../api/client";
+import { ShareQrCode } from "./ShareQrCode";
 import {
   buildRangeExcerptProject,
   formatSecToClock,
@@ -300,6 +301,7 @@ export function ShareLinksSheetContent({
 }: Props) {
   const { t } = useI18n();
   const [copyKind, setCopyKind] = useState<ShareKind | null>(null);
+  const [qrKind, setQrKind] = useState<ShareKind | null>(null);
   const [flash, setFlash] = useState<FlashKey | null>(null);
   const [pdfBusy, setPdfBusy] = useState(false);
   const [imagesBusy, setImagesBusy] = useState(false);
@@ -357,6 +359,7 @@ export function ShareLinksSheetContent({
   useEffect(() => {
     if (open) {
       setCopyKind(null);
+      setQrKind(null);
       setFlash(null);
       setPdfBusy(false);
       setImagesBusy(false);
@@ -580,6 +583,13 @@ export function ShareLinksSheetContent({
           </ActionBtn>
           <ActionBtn
             variant="ghost"
+            onClick={() => setQrKind((cur) => (cur === kind ? null : kind))}
+            disabled={!url}
+          >
+            {qrKind === kind ? t("shareSheet.qrHide") : t("shareSheet.qrShow")}
+          </ActionBtn>
+          <ActionBtn
+            variant="ghost"
             onClick={() => onSaveSingleTextFile(kind)}
             disabled={!url}
           >
@@ -595,6 +605,9 @@ export function ShareLinksSheetContent({
             </ActionBtn>
           ) : null}
         </div>
+        {qrKind === kind && url ? (
+          <ShareQrCode url={url} label={t("shareSheet.qrHint")} />
+        ) : null}
         {kind === "collab" && useJoinLink && editTokenError ? (
           <p style={{ margin: 0, fontSize: 12, color: "#f0a8a8", lineHeight: 1.5 }}>
             {editTokenError}

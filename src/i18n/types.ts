@@ -25,3 +25,19 @@ export function isAppLocale(v: string | null | undefined): v is AppLocale {
     v === "pt"
   );
 }
+
+/**
+ * 初回訪問時（保存済みの言語設定が無いとき）に、ブラウザの言語設定から
+ * 表示言語を決める。対応言語が含まれていれば最初のものを、含まれて
+ * いなければ英語にする。言語情報が取れない場合は日本語。
+ */
+export function detectAppLocale(
+  languages: readonly string[] | null | undefined
+): AppLocale {
+  if (!languages || languages.length === 0) return "ja";
+  for (const language of languages) {
+    const primary = language.toLowerCase().split("-")[0];
+    if (isAppLocale(primary)) return primary;
+  }
+  return "en";
+}
