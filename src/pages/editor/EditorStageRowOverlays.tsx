@@ -2378,12 +2378,21 @@ export function EditorStageRowOverlays(props: EditorLayoutProps) {
                 開いているダイアログを閉じる
               </li>
               <li>
-                波形: 波形上でマウスホイール（またはトラックパッドの縦スクロール）で表示範囲を拡大・縮小
+                波形: マウスホイール（PC）または ± ボタン（スマホ）で表示範囲を拡大・縮小
               </li>
               <li>
-                ステージ微調整:{" "}
+                ステージ微調整: 選択中のダンサーは
+                <strong style={{ color: "#e2e8f0" }}>矢印ボタン</strong>
+                （スマホ）または Alt+矢印キーで少しずつ動かせます。
                 <strong style={{ color: "#e2e8f0" }}>Shift+ドラッグ</strong>{" "}
-                で細かいグリッドにスナップ（スナップON時。幅・奥行ありなら実寸グリッド）
+                は整列ガイドへの吸着を止めます
+              </li>
+              <li>
+                スマホ操作: ステージは
+                <strong style={{ color: "#e2e8f0" }}>長押しでメニュー</strong>
+                、波形は
+                <strong style={{ color: "#e2e8f0" }}>ダブルタップでキュー追加・長押しでメニュー</strong>
+                、ピンチでステージ拡大
               </li>
               <li>
                 <strong style={{ color: "#e2e8f0" }}>⌘D / Ctrl+D</strong>{" "}

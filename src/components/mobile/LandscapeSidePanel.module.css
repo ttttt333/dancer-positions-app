@@ -104,7 +104,7 @@
 }
 
 .panelToggleLabel {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -191,7 +191,7 @@
 }
 
 .waveExpandLabel {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -220,7 +220,7 @@
 
 .collapsedFloatingStack .waveExpandLabel {
   display: block;
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 800;
   color: #fdba74;
 }
@@ -257,7 +257,7 @@
 .controlGrid :global(.skipBadge) {
   right: 4px;
   bottom: 3px;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 /* ── キューナビ行: [‹][›] -------- Cue X/Y ── */
@@ -280,8 +280,9 @@
   white-space: nowrap;
 }
 .btnMd {
-  width: 30px;
-  height: 30px;
+  width: 38px;
+  height: 38px;
+  touch-action: manipulation;
   border-radius: 8px;
   background: #1f2937;
   border: 0.5px solid #374151;
@@ -337,7 +338,7 @@
   line-height: 1;
 }
 .menuBtnLabel {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 700;
   color: #93c5fd;
   text-transform: uppercase;
@@ -437,7 +438,7 @@
 }
 
 .histLabel {
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.1em;
   color: #d4af37;
@@ -533,7 +534,7 @@
 .compactSkipRow :global(.skipBadge) {
   right: 3px;
   bottom: 2px;
-  font-size: 7px;
+  font-size: 10px;
 }
 
 .compactChangeBtn {
@@ -615,7 +616,7 @@
   background: transparent;
   border: none;
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 9px;
+  font-size: 11px;
   line-height: 1.15;
   text-align: center;
   color: #94a3b8;

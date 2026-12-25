@@ -169,13 +169,13 @@ const JA: MessageBundle = {
   "editor.layout.shortcuts.waveZoom":
     "波形: 波形上でマウスホイール（またはトラックパッドの縦スクロール）で表示範囲を拡大・縮小",
   "editor.layout.shortcuts.stageNudge":
-    "ステージ微調整: Shift+ドラッグ で細かいグリッドにスナップ（スナップON時。幅・奥行ありなら実寸グリッド）",
+    "ステージ微調整: 選択中のダンサーは矢印ボタン（スマホ）または Alt+矢印キーで少しずつ動かせます。Shift+ドラッグは整列ガイドへの吸着を止めます",
   "editor.layout.shortcuts.duplicate":
     "ステージで選択中のメンバーを複製（名簿紐付けは外れます）",
   "editor.layout.shortcuts.dragGhost":
     "ドラッグ移動中、移動前の位置を薄い印で重ね表示します（指を離すと消えます）",
   "editor.layout.shortcuts.altArrows":
-    "で選択ダンサーを微移動（Shift+Alt で大きく。スナップON時はグリッドに合わせます）",
+    "で選択ダンサーを微移動（Shift+Alt でさらに細かく）",
   "editor.layout.shortcuts.playbackStage":
     "再生中にステージをクリックするとその時刻へシーク（タイムラインと連動）",
   "editor.layout.shortcuts.floorText":
@@ -358,13 +358,13 @@ const EN: MessageBundle = {
   "editor.layout.shortcuts.waveZoom":
     "Waveform: mouse wheel (or trackpad scroll) on waveform to zoom the view",
   "editor.layout.shortcuts.stageNudge":
-    "Stage nudge: Shift+drag for fine grid snap (when snap is on)",
+    "Stage nudge: move selected dancers step by step with the arrow buttons (touch) or Alt+arrow keys. Shift+drag disables alignment-guide snapping",
   "editor.layout.shortcuts.duplicate":
     "Duplicate selected dancer on stage (⌘D / Ctrl+D; roster link cleared)",
   "editor.layout.shortcuts.dragGhost":
     "While dragging, a ghost shows the previous position until release",
   "editor.layout.shortcuts.altArrows":
-    "Nudge selected dancers (Shift+Alt for larger steps when snap is on)",
+    "Nudge selected dancers (Shift+Alt for finer steps)",
   "editor.layout.shortcuts.playbackStage":
     "Click stage while playing to seek to that time",
   "editor.layout.shortcuts.floorText":
@@ -539,10 +539,10 @@ const KO: MessageBundle = {
   "editor.layout.shortcuts.save": "클라우드에 덮어쓰기 저장(확인 대화상자 없음)",
   "editor.layout.shortcuts.escape": "열린 대화상자 닫기",
   "editor.layout.shortcuts.waveZoom": "파형: 파형 위에서 마우스 휠(또는 트랙패드 스크롤)로 확대/축소",
-  "editor.layout.shortcuts.stageNudge": "스테이지 미세 이동: 스냅이 켜져 있을 때 Shift+드래그로 그리드에 맞춤",
+  "editor.layout.shortcuts.stageNudge": "스테이지 미세 이동: 화살표 버튼(터치) 또는 Alt+방향키로 조금씩 이동. Shift+드래그는 정렬 가이드 스냅을 끕니다",
   "editor.layout.shortcuts.duplicate": "선택한 댄서를 복제(⌘D / Ctrl+D, 명단 연결은 해제됨)",
   "editor.layout.shortcuts.dragGhost": "드래그 중에는 놓을 때까지 이전 위치에 고스트가 보입니다",
-  "editor.layout.shortcuts.altArrows": "선택한 댄서 이동(스냅이 켜져 있으면 Shift+Alt로 더 크게)",
+  "editor.layout.shortcuts.altArrows": "선택한 댄서 미세 이동(Shift+Alt로 더세밀하게)",
   "editor.layout.shortcuts.playbackStage": "재생 중 스테이지를 클릭하면 그 시간으로 이동",
   "editor.layout.shortcuts.floorText": "바닥 텍스트: 레일의 텍스트 또는 전체 편집 배치를 사용",
   "editor.layout.shortcuts.timelineMulti": "타임라인: ⌘/Ctrl+클릭으로 큐 복수 선택, Delete로 삭제",
@@ -715,10 +715,10 @@ const ZH: MessageBundle = {
   "editor.layout.shortcuts.save": "覆盖保存到云端（无确认对话框）",
   "editor.layout.shortcuts.escape": "关闭打开的对话框",
   "editor.layout.shortcuts.waveZoom": "波形：在波形上滚轮（或触控板滚动）缩放",
-  "editor.layout.shortcuts.stageNudge": "舞台微调：开启吸附时 Shift+拖动按网格对齐",
+  "editor.layout.shortcuts.stageNudge": "舞台微调：用方向按钮（触摸）或 Alt+方向键逐步移动。Shift+拖动会关闭对齐吸附",
   "editor.layout.shortcuts.duplicate": "复制选中舞者（⌘D / Ctrl+D；会解除名单关联）",
   "editor.layout.shortcuts.dragGhost": "拖动时会显示释放前的原位置残影",
-  "editor.layout.shortcuts.altArrows": "移动选中舞者（开启吸附时 Shift+Alt 步长更大）",
+  "editor.layout.shortcuts.altArrows": "移动选中舞者（Shift+Alt 步长更细）",
   "editor.layout.shortcuts.playbackStage": "播放时点击舞台可跳到该时间",
   "editor.layout.shortcuts.floorText": "地面文字：使用侧栏文字或完整编辑放置",
   "editor.layout.shortcuts.timelineMulti": "时间轴：⌘/Ctrl+点击多选提示点；Delete 删除",

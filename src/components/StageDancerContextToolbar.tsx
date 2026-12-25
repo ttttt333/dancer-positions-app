@@ -66,6 +66,10 @@ export type StageDancerContextToolbarProps = {
   onSizeGestureBegin?: () => void;
   onSizeGestureEnd?: () => void;
   onAlign?: (edge: SelectionAlignEdge) => void;
+  onNudge?: (
+    dir: "ArrowLeft" | "ArrowRight" | "ArrowUp" | "ArrowDown",
+    fine: boolean
+  ) => void;
   onDistribute?: (axis: SelectionDistributeAxis) => void;
   onFlip?: (axis: SelectionFlipAxis) => void;
   onPermuteSelection?: (
@@ -236,6 +240,7 @@ export function StageDancerContextToolbar({
   onSizeGestureBegin,
   onSizeGestureEnd,
   onAlign,
+  onNudge,
   onDistribute,
   onFlip,
   onPermuteSelection,
@@ -324,6 +329,7 @@ export function StageDancerContextToolbar({
     : bar;
   const barRef = useRef<HTMLDivElement | null>(null);
   const [open, setOpen] = useState<PopoverKind>(null);
+  const [nudgeFine, setNudgeFine] = useState(false);
   const [depthNoChangePair, setDepthNoChangePair] = useState<{
     markA: string;
     markB: string;
@@ -822,6 +828,77 @@ export function StageDancerContextToolbar({
         )}
       </div>
 
+        {onNudge && !previewKind ? (
+          <div
+            data-nudge-panel
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 6,
+              marginTop: 6,
+              flexWrap: "wrap",
+            }}
+          >
+            <span style={{ fontSize: 12, fontWeight: 700, color: "#cbd5e1" }}>
+              微調整
+            </span>
+            {(
+              [
+                ["ArrowLeft", "←", "左へ少し動かす"],
+                ["ArrowUp", "↑", "上へ少し動かす"],
+                ["ArrowDown", "↓", "下へ少し動かす"],
+                ["ArrowRight", "→", "右へ少し動かす"],
+              ] as const
+            ).map(([dir, glyph, label]) => (
+              <button
+                key={dir}
+                type="button"
+                data-nudge-dir={dir}
+                aria-label={label}
+                title={label}
+                style={{
+                  width: 44,
+                  height: 44,
+                  borderRadius: 10,
+                  border: `1px solid ${BTN_BORDER}`,
+                  background: "rgba(15, 23, 42, 0.92)",
+                  color: "#e2e8f0",
+                  fontSize: 18,
+                  fontWeight: 800,
+                  cursor: "pointer",
+                  touchAction: "manipulation",
+                }}
+                onClick={() => onNudge(dir, nudgeFine)}
+              >
+                {glyph}
+              </button>
+            ))}
+            <button
+              type="button"
+              data-nudge-fine
+              aria-pressed={nudgeFine}
+              title="オンにするとさらに細かく動きます"
+              style={{
+                height: 44,
+                padding: "0 12px",
+                borderRadius: 10,
+                border: `1px solid ${nudgeFine ? "rgba(251,191,36,0.9)" : BTN_BORDER}`,
+                background: nudgeFine
+                  ? "rgba(251,191,36,0.18)"
+                  : "rgba(15, 23, 42, 0.92)",
+                color: nudgeFine ? "#fbbf24" : "#cbd5e1",
+                fontSize: 13,
+                fontWeight: 800,
+                cursor: "pointer",
+                touchAction: "manipulation",
+              }}
+              onClick={() => setNudgeFine((v) => !v)}
+            >
+              細かく
+            </button>
+          </div>
+        ) : null}
         {tidyAvailable && open === "tidy" ? (
           <div
             data-tidy-panel
