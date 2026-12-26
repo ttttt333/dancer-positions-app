@@ -208,6 +208,7 @@ import {
 } from "../lib/memberRosterSheetFields";
 import {
   removeMembersFromStage,
+  shouldConfirmMemberDeleteScope,
   type MemberDeleteScope,
 } from "../lib/removeMemberFromStage";
 import { MemberDeleteScopeDialog } from "./MemberDeleteScopeDialog";
@@ -1765,6 +1766,7 @@ export function StageBoardBody({
         stageInteractionsEnabled === false
       )
         return;
+      const spot = writeFormation.dancers.find((x) => x.id === dancerId);
       const run = (scope: MemberDeleteScope) => {
         setProject((p) =>
           removeMembersFromStage(p, {
@@ -1781,6 +1783,14 @@ export function StageBoardBody({
         setStageContextMenu(null);
         setMemberDeletePending(null);
       };
+      if (shouldConfirmMemberDeleteScope(project)) {
+        setMemberDeletePending({
+          dancerIds: [dancerId],
+          formationId: formationIdForWrites,
+          label: spot?.label,
+        });
+        return;
+      }
       run("cue");
     },
     [
@@ -1999,6 +2009,15 @@ export function StageBoardBody({
         setStageContextMenu(null);
         setMemberDeletePending(null);
       };
+      if (shouldConfirmMemberDeleteScope(project)) {
+        const first = writeFormation.dancers.find((d) => removeSet.has(d.id));
+        setMemberDeletePending({
+          dancerIds: [...dancerIds],
+          formationId: formationIdForWrites,
+          label: dancerIds.length === 1 ? first?.label : undefined,
+        });
+        return;
+      }
       run("cue");
     },
     [
@@ -3885,7 +3904,9 @@ export function StageBoardBody({
       const gUp = groupDragRef.current;
       if (d && hitTrashDropZone(e.clientX, e.clientY)) {
         onGestureHistoryEnd?.();
-        markHistorySkipNextPush?.();
+        if (!shouldConfirmMemberDeleteScope(project)) {
+          markHistorySkipNextPush?.();
+        }
         removeDancerById(d.dancerId);
       } else if (
         gUp &&
@@ -3893,7 +3914,9 @@ export function StageBoardBody({
         hitTrashDropZone(e.clientX, e.clientY)
       ) {
         onGestureHistoryEnd?.();
-        markHistorySkipNextPush?.();
+        if (!shouldConfirmMemberDeleteScope(project)) {
+          markHistorySkipNextPush?.();
+        }
         removeDancersByIds(gUp.ids);
       } else if (
         d != null ||

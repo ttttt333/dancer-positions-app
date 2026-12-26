@@ -41,6 +41,7 @@ import {
 import {
   moveOtherMembersToWings,
   removeMembersFromStage,
+  shouldConfirmMemberDeleteScope,
   type MemberDeleteScope,
 } from "../../lib/removeMemberFromStage";
 import { MemberDeleteScopeDialog } from "../../components/MemberDeleteScopeDialog";
@@ -95,7 +96,7 @@ export function EditorStageRowOverlays(props: EditorLayoutProps) {
   const [memberDeletePending, setMemberDeletePending] = useState<{
     formationId: string;
     cueId: string | null;
-    dancerId: string;
+    dancerIds: string[];
     label: string;
   } | null>(null);
   const [rosterDragFrom, setRosterDragFrom] = useState<number | null>(null);
@@ -802,9 +803,22 @@ export function EditorStageRowOverlays(props: EditorLayoutProps) {
                   <button
                     type="button"
                     disabled={checkedIds.length === 0}
-                    title="チェックしたメンバーをまとめて削除（このキュー）"
+                    title="チェックしたメンバーを削除。キューが複数あるときは、このキューだけか全キューかを選べます"
                     onClick={() => {
-                      if (!fid || checkedIds.length === 0) return;
+                      if (!fid || checkedIds.length === 0 || !project) return;
+                      if (shouldConfirmMemberDeleteScope(project)) {
+                        setMemberDeletePending({
+                          formationId: fid,
+                          cueId: cueIdForEdit,
+                          dancerIds: checkedIds,
+                          label:
+                            checkedIds.length === 1
+                              ? formation.dancers.find((d) => d.id === checkedIds[0])
+                                  ?.label || "メンバー"
+                              : "メンバー",
+                        });
+                        return;
+                      }
                       setProjectSafe((p) =>
                         removeMembersFromStage(p, {
                           formationId: fid,
@@ -1099,6 +1113,15 @@ export function EditorStageRowOverlays(props: EditorLayoutProps) {
                             setStagePreviewDancers?.(null);
                             setMemberDeletePending(null);
                           };
+                          if (shouldConfirmMemberDeleteScope(project)) {
+                            setMemberDeletePending({
+                              formationId: editFid,
+                              cueId,
+                              dancerIds: [dancer.id],
+                              label: dancer.label || "メンバー",
+                            });
+                            return;
+                          }
                           run("cue");
                         }}
                         style={{
@@ -2560,6 +2583,7 @@ export function EditorStageRowOverlays(props: EditorLayoutProps) {
       {memberDeletePending ? (
         <MemberDeleteScopeDialog
           memberLabel={memberDeletePending.label}
+          count={memberDeletePending.dancerIds.length}
           onCancel={() => setMemberDeletePending(null)}
           onChoose={(scope) => {
             const pending = memberDeletePending;
@@ -2567,11 +2591,12 @@ export function EditorStageRowOverlays(props: EditorLayoutProps) {
               removeMembersFromStage(p, {
                 formationId: pending.formationId,
                 cueId: pending.cueId,
-                dancerIds: [pending.dancerId],
+                dancerIds: pending.dancerIds,
                 scope,
               })
             );
             setStagePreviewDancers?.(null);
+            setRosterCheckedIds(new Set());
             setMemberDeletePending(null);
           }}
         />

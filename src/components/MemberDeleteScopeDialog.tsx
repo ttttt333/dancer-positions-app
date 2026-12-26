@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { createPortal } from "react-dom";
 import { btnAccent, btnSecondary } from "./stageButtonStyles";
 import { shell } from "../theme/choreoShell";
 import type { MemberDeleteScope } from "../lib/removeMemberFromStage";
@@ -19,6 +20,7 @@ const backdrop: CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   padding: 16,
+  pointerEvents: "auto",
 };
 
 const card: CSSProperties = {
@@ -47,7 +49,7 @@ export function MemberDeleteScopeDialog({
         ? `「${memberLabel.trim()}」`
         : "このメンバー";
 
-  return (
+  const dialog = (
     <div
       style={backdrop}
       role="dialog"
@@ -74,7 +76,7 @@ export function MemberDeleteScopeDialog({
             color: shell.textMuted,
           }}
         >
-          {who}を舞台から削除します。どの範囲に反映しますか？
+          {who}を消します。このキューだけにするか、すべてのキューで連動して消すかを選んでください。
         </p>
         <div
           style={{
@@ -94,7 +96,7 @@ export function MemberDeleteScopeDialog({
             }}
             onClick={() => onChoose("cue")}
           >
-            このキューのみ
+            このキューだけ消す
           </button>
           <button
             type="button"
@@ -109,7 +111,7 @@ export function MemberDeleteScopeDialog({
             }}
             onClick={() => onChoose("all")}
           >
-            すべてのキューに反映
+            すべてのキューで連動して消す
           </button>
           <button
             type="button"
@@ -127,4 +129,7 @@ export function MemberDeleteScopeDialog({
       </div>
     </div>
   );
+
+  if (typeof document === "undefined") return dialog;
+  return createPortal(dialog, document.body);
 }
